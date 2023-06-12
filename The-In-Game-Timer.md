@@ -13,7 +13,7 @@ In memory, the `timer` variable keeps track of the number of ticks since the lev
 
 Strangely, the timer increments every 1/30 of a second even though one in-game second is only 22 ticks long which leads to the in-game timer running about 36% faster than real time.
 
-## EDGE Time
+# EDGE Time
 
 When you start to gain EDGE time, the `edging` variable is set from 1. The `current_edge_time` variable is set to 0 and is incremented every tick. This is the time that gets displayed next to the cube.
 
@@ -21,7 +21,7 @@ When you stop gaining EDGE time, the `edging` variable is set to 0. `current_edg
 
 After finishing a level, `timer` is displayed as “level time”, `total_edge_time` is displayed as “edge time”, and `timer - total_edge_time` is stored in `final_edge_time` and displayed underneath. This is the time used for determining your rank.
 
-## Memory Pointers and Offsets
+# Memory Pointers and Offsets
 
 | Variable | Type | Pointer and Offsets |
 | --- | --- | --- |
