@@ -15,7 +15,7 @@ Strangely, the timer increments every 1/30 of a second even though one in-game s
 
 # EDGE Time
 
-When you start to gain EDGE time, the `edging` variable is set from 1. The `current_edge_time` variable is set to 0 and is incremented every tick. This is the time that gets displayed next to the cube.
+When you start to gain EDGE time, the `edging` variable is set from 0 to 1. The `current_edge_time` variable is set to 0 and is incremented every tick. This is the time that gets displayed next to the cube.
 
 When you stop gaining EDGE time, the `edging` variable is set to 0. `current_edge_time` stops increasing and its value is added to the `total_edge_time` variable.
 
