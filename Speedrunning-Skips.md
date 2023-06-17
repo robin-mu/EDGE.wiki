@@ -13,7 +13,7 @@ Note: The game has been modded to show question marks at every checkpoint area.
 ***
 
 ### N27 orion
-
+![](https://github.com/robin-mu/EDGE/blob/main/Wiki/Speedrunning%20Skips/N27%20orion%20cp.gif)
 
 ***
 
