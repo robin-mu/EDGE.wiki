@@ -7,7 +7,7 @@ In EDGE, there are only 22 possible values for milliseconds:
 .50, .54, .59, .63, .68, .72, .77, .81, .86, .90, .95
 ```
 
-These correspond to n/22 for every n from 0 to 21 rounded down to 2 decimals. The in-game timer cycles through these values, going to the next value every **tick**. **Ticks **are used for most timing related variables in EDGE and one tick corresponds to 1/30 of a second. However, since one in-game second is only 22 ticks long, the in-game timer effectively runs about 36% faster than real time.
+These correspond to n/22 for every n from 0 to 21 rounded down to 2 decimals. The in-game timer cycles through these values, going to the next value every **tick**. **Ticks** are used for most timing related variables in EDGE and one tick corresponds to 1/30 of a second. However, since one in-game second is only 22 ticks long, the in-game timer effectively runs about 36% faster than real time.
 
 In memory, the `timer` variable keeps track of the number of ticks since the level started. Timing starts after the loading screen fades and ends before the results screen appears. Pausing the game or minimizing the window stops the timer. Dying or selecting “last checkpoint” does not reset the timer to when the checkpoint was first reached.
 
