@@ -28,7 +28,9 @@ In order to show the "new record" text and update your time on the level select 
 
 The second condition shows that it is possible to update your record with a slower time by simply collecting more prisms than in your previous record. If you collect less prisms than in your current record, you can't get a new record, even when you beat the level with a faster time. <br/> The time displayed on the Steam leaderboards is your best time ignoring all prism-related conditions.
 
-For speedrunners: This means that the time displayed on the level select screen is always your "EDGE Time 100%" PB while your time on the steam leaderboards is your "EDGE Time Any%" PB.
+For speedrunners: This means that the time displayed on the level select screen is always your "EDGE Time 100%" PB while your time on the Steam leaderboards is your "EDGE Time Any%" PB.
+
+All records are saved at `Steam/userdata/<Your Steam-ID>/38740/remote/savedata.ttsav`. The file can be decompressed with WEGFan's [PC Savefile Editor](https://github.com/WEGFan/Edge-PC-Savefile-Editor).
 
 # Memory Pointers and Offsets
 
