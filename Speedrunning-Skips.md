@@ -1,6 +1,8 @@
 # Checkpoint Skips
 Note: The game has been modded to show question marks at every checkpoint area.
 
+![asdf](/images/SpeedrunningSkips/pink_shulker_box.png)
+
 ## N24 higher
 ![](/images/SpeedrunningSkips/N24_higher_cp.gif)
 
