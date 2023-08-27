@@ -50,7 +50,6 @@ The following instructions are then performed on every tick:
     - adding `GRAVITY` to `angle_speed` if `angle` is greater than 57344* (`0xE000`) (~45°). This is the case when the cube declines (i.e. has gravity supporting its motion).
     
     This Instruction leads to a slow incline and a fast decline of the cube.
-    
 3. Increase `angle` by `angle_speed`.
 4. If `angle` is greater than 126976 (~90°): The cube has moved one step. Reset its variables for its next step by
     1. dividing `angle_speed` by 10.
@@ -132,7 +131,7 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
 		print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
 ```
 
-Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on the `speed`, which can then be used to calculate the steps per second. The data can be found [here](/images/SpeedAndAcceleration/speed.csv).
+Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on the `speed`, which can then be used to calculate the steps per second. The data can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv).
 
 Some interesting observations with this data:
 
