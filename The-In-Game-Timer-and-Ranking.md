@@ -34,10 +34,10 @@ All records are saved at `Steam/userdata/<Your Steam-ID>/38740/remote/savedata.t
 
 # Memory Pointers and Offsets
 
-| Variable | Type | Pointer and Offsets |
-| --- | --- | --- |
-| `timer` | 4 Bytes | `edge.exe+1F9064, 10C` |
-| `edging` | Byte | `edge.exe+1F9064, 6C` |
-| `current_edge_time` | 4 Bytes | `edge.exe+1F9064, 78` |
-| `total_edge_time` | 4 Bytes | `edge.exe+1F9064, 108` |
-| `final_edge_time` | 4 Bytes | `edge.exe+1F9064, 110` |
+| Variable            | Type    | Pointer and Offsets    |
+|---------------------|---------|------------------------|
+| `timer`             | 4 Bytes | `edge.exe+1F9064, 10C` |
+| `edging`            | Byte    | `edge.exe+1F9064, 6C`  |
+| `current_edge_time` | 4 Bytes | `edge.exe+1F9064, 78`  |
+| `total_edge_time`   | 4 Bytes | `edge.exe+1F9064, 108` |
+| `final_edge_time`   | 4 Bytes | `edge.exe+1F9064, 110` |
