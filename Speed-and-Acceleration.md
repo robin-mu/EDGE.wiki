@@ -3,35 +3,34 @@
 # Movement speed
 
 Movement **speed** is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (**fullspeed**). The speed increase per tick (i.e. **acceleration**) depends on the number of steps taken since the last prism was collected. The variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. 
-When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased. This timespan is called the **prism boost**.
+When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased.
 Acceleration is calculated with the formula `floor(1023 - min(steps_since_last_prism, 22) * 45.36)`. It is currently unknown where the used constants come from.
-Depending on whether the prism boost is active or not, the time required to reach fullspeed varies slightly:
 
-| Steps since last prism | Acceleration | Ticks until fullspeed (with prism boost) | Seconds (real time) (called acceleration time) | Ticks until fullspeed (without prism boost) | Seconds (real time) (called acceleration time) |
-|------------------------|--------------|------------------------------------------|------------------------------------------------|---------------------------------------------|------------------------------------------------|
-| 0                      | 1023         | 4                                        | 0.13                                           | 4                                           | 0.13                                           |
-| 1                      | 977          | 4                                        | 0.13                                           | 4                                           | 0.13                                           |
-| 2                      | 932          | 4                                        | 0.13                                           | 4                                           | 0.13                                           |
-| 3                      | 886          | 5                                        | 0.17                                           | 5                                           | 0.17                                           |
-| 4                      | 841          | 5                                        | 0.17                                           | 5                                           | 0.17                                           |
-| 5                      | 796          | 5                                        | 0.17                                           | 5                                           | 0.17                                           |
-| 6                      | 750          | 5                                        | 0.17                                           | 5                                           | 0.17                                           |
-| 7                      | 705          | 6                                        | 0.2                                            | 6                                           | 0.2                                            |
-| 8                      | 660          | 6                                        | 0.2                                            | 6                                           | 0.2                                            |
-| 9                      | 614          | 7                                        | 0.23                                           | 7                                           | 0.23                                           |
-| 10                     | 569          | 7                                        | 0.23                                           | 7                                           | 0.23                                           |
-| 11                     | 524          | 8                                        | 0.27                                           | 8                                           | 0.27                                           |
-| 12                     | 478          | 8                                        | 0.27                                           | 8                                           | 0.27                                           |
-| 13                     | 433          | 9                                        | 0.3                                            | 9                                           | 0.3                                            |
-| 14                     | 387          | 10                                       | 0.33                                           | 10                                          | 0.33                                           |
-| 15                     | 342          | 11                                       | 0.37                                           | 12                                          | 0.4                                            |
-| 16                     | 297          | 13                                       | 0.43                                           | 14                                          | 0.47                                           |
-| 17                     | 251          | 15                                       | 0.5                                            | 17                                          | 0.57                                           |
-| 18                     | 206          | 18                                       | 0.6                                            | 24                                          | 0.8                                            |
-| 19                     | 161          | 23                                       | 0.77                                           | 63                                          | 2.1                                            |
-| 20                     | 115          | 33                                       | 1.1                                            | 103                                         | 3.43                                           |
-| 21                     | 70           | 53                                       | 1.77                                           | 130                                         | 4.33                                           |
-| 22 and higher          | 25           | 148                                      | 4.93                                           | 148                                         | 4.93                                           |
+| Steps since last prism | Acceleration | Ticks until fullspeed | Seconds (real time) (called acceleration time) |
+|------------------------|--------------|-----------------------|------------------------------------------------|
+| 0                      | 1023         | 4                     | 0.13                                           |
+| 1                      | 977          | 4                     | 0.13                                           |
+| 2                      | 932          | 4                     | 0.13                                           |
+| 3                      | 886          | 5                     | 0.17                                           |
+| 4                      | 841          | 5                     | 0.17                                           |
+| 5                      | 796          | 5                     | 0.17                                           |
+| 6                      | 750          | 5                     | 0.17                                           |
+| 7                      | 705          | 6                     | 0.2                                            |
+| 8                      | 660          | 6                     | 0.2                                            |
+| 9                      | 614          | 7                     | 0.23                                           |
+| 10                     | 569          | 7                     | 0.23                                           |
+| 11                     | 524          | 8                     | 0.27                                           |
+| 12                     | 478          | 8                     | 0.27                                           |
+| 13                     | 433          | 9                     | 0.3                                            |
+| 14                     | 387          | 10                    | 0.33                                           |
+| 15                     | 342          | 12                    | 0.4                                            |
+| 16                     | 297          | 14                    | 0.47                                           |
+| 17                     | 251          | 17                    | 0.57                                           |
+| 18                     | 206          | 24                    | 0.8                                            |
+| 19                     | 161          | 63                    | 2.1                                            |
+| 20                     | 115          | 103                   | 3.43                                           |
+| 21                     | 70           | 130                   | 4.33                                           |
+| 22 and higher          | 25           | 148                   | 4.93                                           |
 
 [[/images/SpeedAndAcceleration/fullspeed.png|]]
 
@@ -41,7 +40,7 @@ Notice the significant increase of acceleration time around 20 steps after the l
 
 (*Some of the constants mentioned here are guessed through experimenting and have not yet been found in the game’s code. The only value that has been found so far is the number 61440 (`0xF000` in hex) which is not directly used anywhere, but lead to the assumption that multiples of 4096 (`0x1000`) are used for all constants.)
 
-The cube moves by rolling from one side to another. How fast the cube rolls depends on its `speed`. The `angle` variable controls the angle between the cube and the ground, ranging from 0 (0°) to 126976* **(`0x1F000`) (~90°). When movement is started, `angle` is set to 4096 and another variable `angle_speed` is set to 0. To simulate a gravity force that pulls the cube downwards, the constant `GRAVITY` is used, which is always set to 2457 (`0x999`).
+The cube moves by rolling from one side to another. How fast the cube rolls depends on its `speed`. The `angle` variable controls the angle between the cube and the ground, ranging from 0 (0°) to 126976* (`0x1F000`) (~90°). When movement is started, `angle` is set to 4096 and another variable `angle_speed` is set to 0. To simulate a gravity force that pulls the cube downwards, the constant `GRAVITY` is used, which is always set to 2457 (`0x999`).
 The following instructions are then performed on every tick:
 
 1. Increase `angle_speed` by the current value of `speed`.
@@ -80,7 +79,7 @@ Since the minicube has to complete three steps per block, moving as a normal cub
 
 # Simulation
 
-Using all this information, we can write a program that simulates movement in EDGE:
+Using all this information, we can write a python script that simulates speed and acceleration in EDGE:
 
 ```python
 GRAVITY = 2457 # 0x999
@@ -131,7 +130,46 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
 		print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
 ```
 
+## Ticks per Step
+With this script, we can calculate the number of ticks it takes to move any amount of steps depending on `steps_since_last_prism`:
+
+| Steps since last prism | Ticks per step                             |
+|------------------------|--------------------------------------------|
+| 0-8                    | 6, 6, ...                                  |
+| 9-16                   | 7, 6, 6, ...                               |
+| 17-18                  | 8, 6, 6, ...                               |
+| 19                     | 8, 7, 6, 6, ...                            |
+| 20                     | 8, 7, 7, 7, 7, 6, 6, ...                   |
+| 21                     | 9, 8, 7, 7, 7, 7, 7, 7, 7, 6, 6, ...       |
+| 22+                    | 9, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, ... |
+
+It's interesting that despite the noticeable slowdown of the cube after 20 steps since last prism, the time difference per step is just 3 ticks (1/10 of a second) at most.
+
+Here is a table showing how many ticks it takes to make up to 15 steps depending on the steps since last prism:
+
+| Number of Steps | 0-8 | 9-16 | 17-18 | 19  | 20  | 21  | 22+ |
+|-----------------|-----|------|-------|-----|-----|-----|-----|
+| 1               | 6   | 7    | 8     | 8   | 8   | 9   | 9   |
+| 2               | 12  | 13   | 14    | 15  | 15  | 17  | 17  |
+| 3               | 18  | 19   | 20    | 21  | 22  | 24  | 25  |
+| 4               | 24  | 25   | 26    | 27  | 29  | 31  | 33  |
+| 5               | 30  | 31   | 32    | 33  | 36  | 38  | 41  |
+| 6               | 36  | 37   | 38    | 39  | 42  | 45  | 48  |
+| 7               | 42  | 43   | 44    | 45  | 48  | 52  | 55  |
+| 8               | 48  | 49   | 50    | 51  | 54  | 59  | 62  |
+| 9               | 54  | 55   | 56    | 57  | 60  | 66  | 69  |
+| 10              | 60  | 61   | 62    | 63  | 66  | 72  | 76  |
+| 11              | 66  | 67   | 68    | 69  | 72  | 78  | 83  |
+| 12              | 72  | 73   | 74    | 75  | 78  | 84  | 89  |
+| 13              | 78  | 79   | 80    | 81  | 84  | 90  | 95  |
+| 14              | 84  | 85   | 86    | 87  | 90  | 96  | 101 |
+| 15              | 90  | 91   | 92    | 93  | 96  | 102 | 107 |
+
+
+## Constant Speed
 Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. Shown here is a condensed version of the full data which can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv). 
+
+TODO change wrong numbers
 
 | Speed (without acceleration) | Angle speed | Ticks per Step | Steps per Second |
 |------------------------------|-------------|----------------|------------------|
@@ -228,11 +266,12 @@ Some interesting observations with this data:
 - Although movement always starts with a speed of 4505, the lowest possible speed that still results in any movement is 2458 since for all lower values `angle_speed` would become negative after `GRAVITY` is subtracted.
 - Without any acceleration, movement with the starting speed of 4505 leads to an `angle_speed` of 2048, which could be a reason why the respective values for the starting speed and `GRAVITY` have been chosen.
 - Since the first step of any movement starts with an `angle_speed` of 0, but every other step starts with a higher value (1/10 of the value before the previous step was finished), the first step can take significantly longer than all other steps for small speeds. E.g. with a speed of 2458, the first step takes 330 ticks, the second step 28, the third 27, and all other steps 26 ticks. These higher values are excluded when calculating the average ticks per step, but are mentioned in the "First ticks per step" column in the full table.
-- Sometimes, the ticks per step oscillate between two or more values. In this case, only the average is mentioned.
+- Sometimes, the ticks per step cycles periodically through two or more values.
 - For some speeds between 2510 and 2580, a higher speed leads to a higher ticks per step, even though it should be lower:
 
 [[/images/SpeedAndAcceleration/ticks_per_step_higher.png]]
 
+And here are two graphs with the highest angle values reached before `angle` surpassed `ANGLE_THRESHOLD_GRAVITY` and `ANGLE_THRESHOLD_RESET` respectively.
 [[/images/SpeedAndAcceleration/max_angle_gravity.png]]
 
 [[/images/SpeedAndAcceleration/max_angle_reset.png]]
