@@ -95,39 +95,39 @@ ANGLE_THRESHOLD_RESET = 126976 # 0x1F000, guessed through experimenting
 columns = 'Tick Steps Accel Speed ASpeed  Angle'
 
 def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, minicube=False):
-	speed = START_SPEED
-	angle_speed = 0
-	angle = START_ANGLE
-	
-	print(columns)
-	for i in range(ticks):
-		acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
+    speed = START_SPEED
+    angle_speed = 0
+    angle = START_ANGLE
+    
+    print(columns)
+    for i in range(ticks):
+        acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
 
-		if const_speed is None:
-			speed = min(speed + acceleration, SPEED_LIMIT) if not minicube else MINICUBE_SPEED
-		else:
-			speed = const_speed
-		
-		if angle_speed < ANGLE_SPEED_LIMIT:
-			angle_speed += speed
+        if const_speed is None:
+            speed = min(speed + acceleration, SPEED_LIMIT) if not minicube else MINICUBE_SPEED
+        else:
+            speed = const_speed
+        
+        if angle_speed < ANGLE_SPEED_LIMIT:
+            angle_speed += speed
 
-		if angle > ANGLE_THRESHOLD_GRAVITY and not climbing:
-			angle_speed += GRAVITY
-		else:
-			angle_speed -= GRAVITY
+        if angle > ANGLE_THRESHOLD_GRAVITY and not climbing:
+            angle_speed += GRAVITY
+        else:
+            angle_speed -= GRAVITY
 
-		angle += angle_speed
-		
-		if angle > ANGLE_THRESHOLD_RESET:
-			if not climbing:
-				angle_speed //= 10
-				angle = 0
-			else:
-				angle = 4096
-				climbing = False
-			
-			steps_since_last_prism += 1
-		print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
+        angle += angle_speed
+        
+        if angle > ANGLE_THRESHOLD_RESET:
+            if not climbing:
+                angle_speed //= 10
+                angle = 0
+            else:
+                angle = 4096
+                climbing = False
+            
+            steps_since_last_prism += 1
+        print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
 ```
 
 ## Ticks per Step
