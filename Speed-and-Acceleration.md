@@ -131,7 +131,7 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
 		print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
 ```
 
-Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. The full data can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv). Shown here is a condensed version of this data.
+Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. Shown here is a condensed version of the full data which can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv). 
 
 | Speed (without acceleration) | Angle speed | Ticks per Step | Steps per Second |
 |------------------------------|-------------|----------------|------------------|
@@ -219,19 +219,19 @@ Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any 
 | 6683-6684                    | 4226-4227   | 6.25           | 4.8              |
 | 6685-8191                    | 4228-5734   | 6              | 5                |
 
+[[/images/SpeedAndAcceleration/ticks_per_step.png]]
+
+[[/images/SpeedAndAcceleration/steps_per_second.png]]
+
 Some interesting observations with this data:
 
-- Although movement always starts with a speed of 4505, the lowest possible speed that results in any movement is 2458 since for all lower values `angle_speed` would become negative after `GRAVITY` is subtracted.
+- Although movement always starts with a speed of 4505, the lowest possible speed that still results in any movement is 2458 since for all lower values `angle_speed` would become negative after `GRAVITY` is subtracted.
 - Without any acceleration, movement with the starting speed of 4505 leads to an `angle_speed` of 2048, which could be a reason why the respective values for the starting speed and `GRAVITY` have been chosen.
-- Since the first step of any movement starts with an `angle_speed` of 0, but every other step starts with a higher value (1/10 of the value before the previous step was finished), the first step can take significantly longer than all other steps for small speeds. E.g. with a speed of 2458, the first step takes 330 ticks, the second step 28, the third 27, and all other steps 26 ticks. These higher values will be excluded when calculating the average ticks per step.
+- Since the first step of any movement starts with an `angle_speed` of 0, but every other step starts with a higher value (1/10 of the value before the previous step was finished), the first step can take significantly longer than all other steps for small speeds. E.g. with a speed of 2458, the first step takes 330 ticks, the second step 28, the third 27, and all other steps 26 ticks. These higher values are excluded when calculating the average ticks per step, but are mentioned in the "First ticks per step" column in the full table.
 - Sometimes, the ticks per step oscillate between two or more values. In this case, only the average is mentioned.
 - For some speeds between 2510 and 2580, a higher speed leads to a higher ticks per step, even though it should be lower:
 
 [[/images/SpeedAndAcceleration/ticks_per_step_higher.png]]
-
-[[/images/SpeedAndAcceleration/ticks_per_step.png]]
-
-[[/images/SpeedAndAcceleration/steps_per_second.png]]
 
 [[/images/SpeedAndAcceleration/max_angle_gravity.png]]
 
