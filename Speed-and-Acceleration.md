@@ -95,39 +95,39 @@ ANGLE_THRESHOLD_RESET = 126976 # 0x1F000, guessed through experimenting
 columns = 'Tick Steps Accel Speed ASpeed  Angle'
 
 def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, minicube=False):
-	speed = START_SPEED
-	angle_speed = 0
-	angle = START_ANGLE
-	
-	print(columns)
-	for i in range(ticks):
-		acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
+    speed = START_SPEED
+    angle_speed = 0
+    angle = START_ANGLE
+    
+    print(columns)
+    for i in range(ticks):
+        acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
 
-		if const_speed is None:
-			speed = min(speed + acceleration, SPEED_LIMIT) if not minicube else MINICUBE_SPEED
-		else:
-			speed = const_speed
-		
-		if angle_speed < ANGLE_SPEED_LIMIT:
-			angle_speed += speed
+        if const_speed is None:
+            speed = min(speed + acceleration, SPEED_LIMIT) if not minicube else MINICUBE_SPEED
+        else:
+            speed = const_speed
+        
+        if angle_speed < ANGLE_SPEED_LIMIT:
+            angle_speed += speed
 
-		if angle > ANGLE_THRESHOLD_GRAVITY and not climbing:
-			angle_speed += GRAVITY
-		else:
-			angle_speed -= GRAVITY
+        if angle > ANGLE_THRESHOLD_GRAVITY and not climbing:
+            angle_speed += GRAVITY
+        else:
+            angle_speed -= GRAVITY
 
-		angle += angle_speed
-		
-		if angle > ANGLE_THRESHOLD_RESET:
-			if not climbing:
-				angle_speed //= 10
-				angle = 0
-			else:
-				angle = 4096
-				climbing = False
-			
-			steps_since_last_prism += 1
-		print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
+        angle += angle_speed
+        
+        if angle > ANGLE_THRESHOLD_RESET:
+            if not climbing:
+                angle_speed //= 10
+                angle = 0
+            else:
+                angle = 4096
+                climbing = False
+            
+            steps_since_last_prism += 1
+        print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
 ```
 
 ## Ticks per Step
@@ -169,9 +169,7 @@ Here is a table showing how many ticks it takes to make up to 15 steps depending
 ## Constant Speed
 Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. Shown here is a condensed version of the full data which can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv). 
 
-TODO change wrong numbers
-
-| Speed (without acceleration) | Angle speed | Ticks per Step | Steps per Second |
+| Speed (Without Acceleration) | Angle Speed | Ticks per Step | Steps per Second |
 |------------------------------|-------------|----------------|------------------|
 | 2458-2467                    | 1-10        | 26             | 1.15             |
 | 2468-2479                    | 11-22       | 25             | 1.2              |
@@ -184,7 +182,7 @@ TODO change wrong numbers
 | 2537-2547                    | 80-90       | 21             | 1.43             |
 | 2548-2550                    | 91-93       | 21.33          | 1.41             |
 | 2551                         | 94          | 21.5           | 1.4              |
-| 2552-2553                    | 95-96       | 21.66          | 1.39             |
+| 2552-2553                    | 95-96       | 21.67          | 1.38             |
 | 2554                         | 97          | 21.75          | 1.38             |
 | 2555-2559                    | 98-102      | 22             | 1.36             |
 | 2560-2566                    | 103-109     | 21             | 1.43             |
@@ -229,8 +227,7 @@ TODO change wrong numbers
 | 3458-3712                    | 1001-1255   | 11             | 2.73             |
 | 3713-3714                    | 1256-1257   | 10.67          | 2.81             |
 | 3715-3736                    | 1258-1279   | 10.5           | 2.86             |
-| 3737                         | 1280        | 10.34          | 2.9              |
-| 3738-3739                    | 1281-1282   | 10.33          | 2.9              |
+| 3737-3739                    | 1280-1282   | 10.33          | 2.9              |
 | 3740-4174                    | 1283-1717   | 10             | 3                |
 | 4175-4178                    | 1718-1721   | 9.67           | 3.1              |
 | 4179-4213                    | 1722-1756   | 9.5            | 3.16             |
