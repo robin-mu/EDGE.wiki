@@ -167,7 +167,7 @@ Here is a table showing how many ticks it takes to make up to 15 steps depending
 
 
 ## Constant Speed
-Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. Shown here is a condensed version of the full data which can be found [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv). 
+Using the `const_speed` parameter, we can fix `speed` to a set value, avoid any acceleration and thereby measure the ticks per step depending on `speed`, which can then be used to calculate the steps per second. Shown here is a condensed version of the full data which can be viewed [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed_viewable.csv). (The real full version which is too large to be rendered by GitHub is [here](https://github.com/robin-mu/EDGE/blob/main/Documents/speed.csv))
 
 | Speed (Without Acceleration) | Angle Speed | Ticks per Step | Steps per Second |
 |------------------------------|-------------|----------------|------------------|
