@@ -2,9 +2,9 @@
 
 # Movement speed
 
-Movement **speed** is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (**fullspeed**). The speed increase per tick (i.e. **acceleration**) depends on the number of steps taken since the last prism was collected. The variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. 
+Movement **speed** is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (**fullspeed**). The speed increase per tick (or **acceleration**) depends on the number of steps taken since the last prism was collected. The variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. 
 When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased.
-Acceleration is calculated with the formula `floor(1023 - min(steps_since_last_prism, 22) * 45.36)`. It is currently unknown where the used constants come from.
+Acceleration is calculated with the formula `floor(1023 - min(steps_since_last_prism, 22) * 45.36)`. It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.
 
 | Steps since last prism | Acceleration | Ticks until fullspeed | Seconds (real time) (called acceleration time) |
 |------------------------|--------------|-----------------------|------------------------------------------------|
@@ -38,23 +38,32 @@ Notice the significant increase of acceleration time around 20 steps after the l
 
 # Cube angle
 
-(*Some of the constants mentioned here are guessed through experimenting and have not yet been found in the game’s code. The only value that has been found so far is the number 61440 (`0xF000` in hex) which is not directly used anywhere, but lead to the assumption that multiples of 4096 (`0x1000`) are used for all constants.)
+(*Some of the constants mentioned here are guessed through experimenting and have not yet been found in the game’s code. The only value that has been found so far is the number 61440 (`0xF000` in hex), which lead to the assumption that multiples of 4096 (`0x1000`) are used for all constants.)
 
-The cube moves by rolling from one side to another. How fast the cube rolls depends on its `speed`. The `angle` variable controls the angle between the cube and the ground, ranging from 0 (0°) to 126976* (`0x1F000`) (~90°). When movement is started, `angle` is set to 4096 and another variable `angle_speed` is set to 0. To simulate a gravity force that pulls the cube downwards, the constant `GRAVITY` is used, which is always set to 2457 (`0x999`).
+The cube moves by rolling from one side to another. How fast the cube rolls depends on its `speed`. The `angle` variable controls the angle between the cube and the ground, ranging from 0 (0°) to 126976* (`0x1F000`) (~90°). When movement is started by user input, `angle` is set to 4096 and another variable `angle_speed` is set to 0. To simulate a gravity force that pulls the cube downwards, the constant `GRAVITY` is used, which is always set to 2457 (`0x999`).
 The following instructions are then performed on every tick:
 
-1. Increase `angle_speed` by the current value of `speed`.
-2. Apply gravity by
+1. Apply gravity by
     - subtracting `GRAVITY` from `angle_speed` if `angle` is smaller than 57344* (`0xE000`) (~45°). This is the case when the cube inclines (i.e. has to work against gravity).
-    - adding `GRAVITY` to `angle_speed` if `angle` is greater than 57344* (`0xE000`) (~45°). This is the case when the cube declines (i.e. has gravity supporting its motion).
+    - adding `GRAVITY` to `angle_speed` if `angle` is greater than or equal to 57344* (`0xE000`) (~45°). This is the case when the cube declines (i.e. has gravity supporting its motion).
     
-    This Instruction leads to a slow incline and a fast decline of the cube.
+    This instruction leads to a slow incline and a fast decline of the cube.
+2. Increase `angle_speed` by the current value of `speed`.
 3. Increase `angle` by `angle_speed`.
 4. If `angle` is greater than 126976 (~90°): The cube has moved one step. Reset its variables for its next step by
     1. dividing `angle_speed` by 10.
     2. setting `angle` to 0.
 
 Note: Instruction 1 shows that `speed` does not directly correspond to the number of steps per seconds.
+
+## Additional failsafe checks
+
+The game performs some additional checks to modify the values of `angle_speed` and `angle`, probably as failsafe mechanisms. However, their conditions are rarely fulfilled during normal gameplay:
+
+1. If `angle_speed` is 0 at the beginning of a tick, `angle` is set to 4096.
+2. `angle_speed` is only increased by `speed` if the resulting value of `angle_speed` is less than 61440 (`0xF000`). 
+3. If `angle` is negative, both `angle_speed` and `angle` are set to 0. 
+4. If `angle_speed` is greater than 61440 (`0xF000`) at the end of a step, `angle` is not set to 0 but to `(floor(angle / 4096) - 31) * 4096`.
 
 # Climbing
 
@@ -77,6 +86,13 @@ Since the minicube has to complete three steps per block, moving as a normal cub
 | Steps per block | 1           | 3        |
 | Ticks per block | 6           | 12       |
 
+# Other cubes
+Other cubes (holocube and darkcube) use almost the same movement logic as the normal cube. The only differences are:
+
+- Other cubes always have an acceleration of 26.
+- Other cubes have no speed limit, so their speed can freely increase past 8192.
+- The minicube version of other cubes doesn't have a fixed speed of 16384.
+
 # Simulation
 
 Using all this information, we can write a python script that simulates speed and acceleration in EDGE:
@@ -85,45 +101,67 @@ Using all this information, we can write a python script that simulates speed an
 GRAVITY = 2457 # 0x999
 START_SPEED = 4505 # 0x1199
 MINICUBE_SPEED = 16384
+OTHERCUBE_ACCELERATION = 26
 START_ANGLE = 4096
 SPEED_LIMIT = 8192
-ANGLE_SPEED_LIMIT = 45056 # 0xB000, guessed, higher values are only possible with minicube
-UNKNOWN_INT = 61440 # 0xF000, found in game's code
+ANGLE_SPEED_LIMIT = 61440 # 0xF000, found in game's code
 ANGLE_THRESHOLD_GRAVITY = 57344 # 0xE000
 ANGLE_THRESHOLD_RESET = 126976 # 0x1F000, guessed through experimenting
 
 columns = 'Tick Steps Accel Speed ASpeed  Angle'
 
-def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, minicube=False):
+def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, minicube=False, othercube=False):
     speed = START_SPEED
     angle_speed = 0
     angle = START_ANGLE
     
     print(columns)
     for i in range(ticks):
+        # acceleration
         acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
 
-        if const_speed is None:
-            speed = min(speed + acceleration, SPEED_LIMIT) if not minicube else MINICUBE_SPEED
-        else:
+        # speed
+        if const_speed is not None:
             speed = const_speed
+        elif minicube:
+            speed = MINICUBE_SPEED
+        elif othercube:
+            speed += OTHERCUBE_ACCELERATION
+        else:
+            speed = min(speed + acceleration, SPEED_LIMIT)
         
-        if angle_speed < ANGLE_SPEED_LIMIT:
-            angle_speed += speed
-
-        if angle > ANGLE_THRESHOLD_GRAVITY and not climbing:
+        # failsafe 1
+        if angle_speed == 0:
+            angle = START_ANGLE
+        
+        # gravity and angle speed
+        if angle >= ANGLE_THRESHOLD_GRAVITY and not climbing:
             angle_speed += GRAVITY
         else:
             angle_speed -= GRAVITY
+        
+        if angle_speed + speed < ANGLE_SPEED_LIMIT:  # failsafe 2
+            angle_speed += speed
 
+        # angle
         angle += angle_speed
         
+        # failsafe 3
+        if angle < 0:
+            angle_speed = 0
+            angle = 0
+        
+        # reset
         if angle > ANGLE_THRESHOLD_RESET:
             if not climbing:
+                if angle_speed > ANGLE_SPEED_LIMIT:  # failsafe 4
+                    angle = (angle // 4096 - 31) * 4096
+                else:
+                    angle = 0
+                
                 angle_speed //= 10
-                angle = 0
             else:
-                angle = 4096
+                angle = START_ANGLE
                 climbing = False
             
             steps_since_last_prism += 1
@@ -268,10 +306,26 @@ Some interesting observations with this data:
 
 [[/images/SpeedAndAcceleration/ticks_per_step_higher.png]]
 
-And here are two graphs with the highest angle values reached before `angle` surpassed `ANGLE_THRESHOLD_GRAVITY` and `ANGLE_THRESHOLD_RESET` respectively.
+And here are two graphs with the highest angle values reached before `angle` surpasses `ANGLE_THRESHOLD_GRAVITY` and `ANGLE_THRESHOLD_RESET` respectively.
 [[/images/SpeedAndAcceleration/max_angle_gravity.png]]
 
 [[/images/SpeedAndAcceleration/max_angle_reset.png]]
+
+## Other cube
+Because of the slightly higher acceleration of other cubes, their ticks per step is also a bit different:
+
+| Step  | Ticks per Step |
+|-------|----------------|
+| 1     | 9              |
+| 2-4   | 8              |
+| 5-11  | 7              |
+| 12-25 | 6              |
+| 26    | 5              |
+| 27    | 6              |
+| 28-53 | 5              |
+| ...   |                |
+
+Because of the missing speed limit, other cubes accelerate indefinitely. However, because of all the failsafes the fastest they get is 2 ticks per block. Also, at a speed of 66463 (after 650 steps) the cube stops moving because failsafe 2 prevents `speed` from being added to `angle_speed`.
 
 # Memory Pointers and Offsets
 
@@ -282,3 +336,5 @@ And here are two graphs with the highest angle values reached before `angle` sur
 | `prism_boost_timer`      | 4 Bytes | `edge.exe+1F9064, 34, 168` |
 | `angle_speed`            | 4 Bytes | `edge.exe+1F9064, 34, 144` |
 | `angle`                  | 4 Bytes | `edge.exe+1F9064, 34, 140` |
+
+(Changing the first offset of all variables to `0x38` yields the corresponding variables for other cube movement.)
