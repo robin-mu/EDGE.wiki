@@ -70,7 +70,7 @@ The game performs some additional checks to modify the values of `angle_speed` a
 When climbing, the cube moves one block upwards and one block in its moving direction. Therefore, its movement is split into two parts:
 
 1. During the upwards movement, no acceleration is added to `speed`. Additionally, `GRAVITY` is always subtracted from `angle_speed` since the cube has to work against gravity the entire time. When `angle` is greater than 126976, `angle` is set to 4096 for the second movement. `angle_speed` is not changed.
-2. The other movement proceeds the same as a normal movement, the only difference being that `angle_speed` does not start at 0.
+2. The other movement proceeds almost the same as a normal movement, the only differences being that `angle_speed` does not start at 0 and is divided by 6 instead of 10 at the end of the step.
 
 # Minicube
 
@@ -89,7 +89,7 @@ Since the minicube has to complete three steps per block, moving as a normal cub
 # Other cubes
 Other cubes (holocube and darkcube) use almost the same movement logic as the normal cube. The only differences are:
 
-- Other cubes always have an acceleration of 26.
+- Other cubes always have an acceleration of 26 because they can't collect prisms.
 - Other cubes have no speed limit, so their speed can freely increase past 8192.
 - The minicube version of other cubes doesn't have a fixed speed of 16384.
 
@@ -114,6 +114,7 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
     speed = START_SPEED
     angle_speed = 0
     angle = START_ANGLE
+    climbed = False
     
     print(columns)
     for i in range(ticks):
@@ -159,10 +160,12 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
                 else:
                     angle = 0
                 
-                angle_speed //= 10
+                angle_speed //= 10 if not climbed else 6
+                climbed = False
             else:
                 angle = START_ANGLE
                 climbing = False
+                climbed = True
             
             steps_since_last_prism += 1
         print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
@@ -311,7 +314,7 @@ And here are two graphs with the highest angle values reached before `angle` sur
 
 [[/images/SpeedAndAcceleration/max_angle_reset.png]]
 
-## Other cube
+## Other cubes
 Because of the slightly higher acceleration of other cubes, their ticks per step is also a bit different:
 
 | Step  | Ticks per Step |
