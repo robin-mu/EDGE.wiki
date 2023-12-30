@@ -139,7 +139,7 @@ All variables with the second offset between `28` and `12C` probably have someth
 | Angle         | `edge.exe+1F9064, 34, 140` |                                |
 | Angle Speed   | `edge.exe+1F9064, 34, 144` |                                |
 | Speed         | `edge.exe+1F9064, 34, 148` |                                |
-| GRAVITY       | `edge.exe+1F9064, 34, 14C` | Gravity constant (always 4505) |
+| Starting Speed| `edge.exe+1F9064, 34, 14C` | Always 4505                    |
 
 ## Prisms
 
