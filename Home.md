@@ -5,7 +5,7 @@ The pages here are mostly dedicated to providing useful info about the game or e
 # Useful tools
 - [EdgeTool](https://github.com/Mygod/EDGE/releases/tag/9.2.0) by MyGod: A GUI program that can be used to install mods, (de)compile game files, and view models and animations
 - [EDGE PC Savefile Editor](https://github.com/WEGFan/Edge-PC-Savefile-Editor) by WEGFan: A program to (de)compress the .ttsav file located at `Steam/userdata/<Your Steam-ID>/38740/remote`
-- [unxwb](http://aluigi.altervista.org/papers/unxwb.zip) by Luigi Auriemma. A program to convert the sfx.xwb file located at `C:\Program Files (x86)\Steam\steamapps\common\EDGE\audio` to .wav files containing all sound effects
+- [unxwb](http://aluigi.altervista.org/papers.htm#xbox) by Luigi Auriemma. A program to convert the sfx.xwb file located at `C:\Program Files (x86)\Steam\steamapps\common\EDGE\audio` to .wav files containing all sound effects
 
 # Other sites
 - [EDGE Fans](https://edgefans.mygod.be/edgefans.tk/index.html) by MyGod (in Chinese, but using [Google Translate](https://edgefans-mygod-be.translate.goog/edgefans.tk/index.html?_x_tr_sl=zh-CN&_x_tr_tl=en) is helpful): A site documenting the functionality of EdgeTool and the structure of all game files and EdgeMod files.
