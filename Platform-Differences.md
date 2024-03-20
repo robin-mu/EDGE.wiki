@@ -5,17 +5,17 @@ Steam, Wii U and 3DS versions also feature the same levels and will be referred 
 This page lists the differences between the Java, Mobile and Steam versions of EDGE.
 Levels not listed here are the same on all versions.
 
-# Steam
-The EDGE Steam versions feature 124 level files.
+This page uses the level naming from the [speedrun.com leaderbord](https://www.speedrun.com/edge/levels), which prefixes the level names with their level number in the Steam version, e.g. N01 1st contact, E01 first step etc.
 
-Playable:
-- Normal: 48 levels (N01-N48[^1]) [^1]: This page uses the level naming from the [speedrun.com leaderbord](https://www.speedrun.com/edge/levels), which numbers the levels by their order in the Steam version
+# Steam
+The EDGE Steam version features 124 level files.
+
+## Playable (109 levels)
+- Normal: 48 levels (N01-N48)
 - Bonus: 17 levels (B01-B17)
 - Extended 44 levels (E01-E44)
 
-  Total: 109 levels
-
-Only in game files:
+## Only in game files (15 levels)
 - 4 hidden levels: 
   - scientist_803 (H02 scientist)
   - switchboard_807 (H03 switchboard)
@@ -37,29 +37,25 @@ Only in game files:
 
 Additionally, the Wii U and 3DS versions have level554 (path of piracy) only in their game files, totaling to 125 level files for these versions.
 # Java
-The Java versions (normal and extended) feature 91 level files:
+The Java versions (normal and extended) feature 91 level files.
 
-Playable:
+## Playable (90 levels)
 - Normal: 46 levels; N47 push me and N48 perfect cell are missing
 - Extended: 44 levels
-  
-  Total: 90 levels
 
-Only in game files:
+## Only in game files (1 level)
 - level554 (path of piracy)
 
 # Mobile
 The Mobile versions (normal and extended) feature 130 level files.
 
-Playable:
+## Playable (128 levels)
 - Normal: 48 levels
 - Bonus: 17 levels
 - Extended: 48 levels; 44 levels from the other versions plus M01 minicube, M02 furious bot, M03 vertical way, and M04 cargo
 - Extended Bonus: 15 levels (X01-X15)
 
-  Total: 128 levels
-
-Only in game files:
+## Only in game files (2 levels)
 - level535 (first step)
 - level554 (path of piracy)
 
