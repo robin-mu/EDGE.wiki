@@ -3,75 +3,13 @@ This page lists all currently known memory pointers to relevant game variables.
 - The values of all timing related variables are in ticks.
 - All offsets are notated as hexadecimal numbers.
 
-# Menu
-
-| Variable Name               | Pointer and Offsets             | Comment                                                                                                                                                                          |
-|-----------------------------|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Menu screen                 | `edge.exe+1F9080, 50`           | See [Menu screens table](#Menu-screens) for values                                                                                                                               |
-| Start screen selection      | `edge.exe+1F91B4, 54, 10`       | 0 if the "edge challenge" button is highlighted, 1 if "scores" etc.                                                                                                              |
-| Level pack selection        | `edge.exe+1F91B4, 5C, 10`       |                                                                                                                                                                                  |
-| Scores selection            | `edge.exe+1F91B4, 9C, 10`       |                                                                                                                                                                                  |
-| Options selection           | `edge.exe+1F91B4, 8C, 10`       |                                                                                                                                                                                  |
-| Level select back/go button | `edge.exe+1F91B4, 64/6C/74, 10` | Normal/Bonus/Extended level select. Is set to 1 if "back" is pressed, 2 if "go" is pressed, -1 if either was pressed but the mouse was moved away, 0 when level select is loaded |
-| Scores back button          | `edge.exe+1F91B4, A4/AC/B4, 10` | Normal/Bonus/Extended scores screen. Behavior is the same as above.                                                                                                              |
-| Exit game selection         | `edge.exe+1F91B4, BC, 10`       |                                                                                                                                                                                  |
-| Pause menu selection        | `edge.exe+1F91B4, D4, 10`       |                                                                                                                                                                                  |
-| Clear screen selection      | `edge.exe+1F91B4, DC, 10`       |                                                                                                                                                                                  |
-
-## Menu screens
-| Value | Screen                                                                                       |
-|-------|----------------------------------------------------------------------------------------------|
-| 0     | Black screen. Can not be reached in-game and can not be exited.                              |
-| 1     | Black screen. Can not be reached in-game and can not be exited.                              |
-| 2     | Start screen ("hi [name]")                                                                   |
-| 3     | Level pack select ("edge challenge")                                                         |
-| 4     | Normal level select                                                                          |
-| 5     | Bonus level select                                                                           |
-| 6     | Extended level select                                                                        |
-| 7     | Bonus level message ("bonus levels are exclusive to the EDGE community members on Steam...") |
-| 8     | Instructions                                                                                 |
-| 9     | Options                                                                                      |
-| 10    | Credits                                                                                      |
-| 11    | Scores select                                                                                |
-| 12    | Normal scores                                                                                |
-| 13    | Bonus scores                                                                                 |
-| 14    | Extended scores                                                                              |
-| 15    | Exit game                                                                                    |
-| 16    | Level loading screen                                                                         |
-| 17    | Ingame                                                                                       |
-| 18    | Pause screen                                                                                 |
-| 19    | Level clear screen                                                                           |
-| 20    | Normal all clear screen and credits                                                          |
-| 21    | Bonus all clear screen and credits                                                           |
-| 22    | Extended all clear screen and credits                                                        |
-| 23    | Black screen. Can not be reached in-game and can not be exited.                              |
-
-### In menu
-Manually setting the value to
-- 3 after loading up the game shows the screen with "new game" and "instructions" buttons that can otherwise only be seen with a newly installed game.
-- 4, 5, 6, 8, 11, 12, 13 or 14 will most of the time crash the game
-- 20, 21, 22 will show a blank credits screen 
-
-When no level has been loaded before, setting the value to
-- 16 will show a blank loading screen and crash
-- 17 will show a black screen
-- 18 will crash
-- 19 will show the clear screen appearing and crash
-
-When a level has been loaded before, setting the value to 
-- 16, 17 will show a black screen
-- 18 will show the pause menu, but selecting "resume", "last checkpoint" or "retry" will crash
-- 19 will show a fully functional clear screen
-
-All other values work as expected. Values higher than 23 will crash the game.
-
-### In game
-When not paused, manually setting the value to
-- anything other than 17 will disable movement and unload the minimap
-- 18, 20, 21, 22 will move the camera to the left but show nothing there
-- 19 will make all prisms visible, like on the clear screen
-
-When paused, the behavior is the same as on the menu when a level has been loaded before, except the background is not black but the current level. This means that it is possible to show the main menu while in a level.
+# [Menu Screens and Game State](Menu-Screens-and-Game-State)
+| Variable Name                        | Pointer and Offsets                           | Comment                                                                                                                                                                          |
+|--------------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Menu screen                          | `edge.exe+1F9080, 50`                         | See [Menu screens table](#Menu-screens) for values                                                                                                                               |
+| Button selection                     | `edge.exe+1F91B4, 8*[value of screen]+44, 10` | Number of the button currently selected or pressed                                                                                                                               |
+| Pause options selection              | `edge.exe+1F91B4, D4, 50`                     |                                                                                                                                                                                  |
+| Pause main menu selection            | `edge.exe+1F91B4, D4, 54`                     |                                                                                                                                                                                  |
 
 ## Level select
 
@@ -83,7 +21,6 @@ When paused, the behavior is the same as on the menu when a level has been loade
 | Best time          | `edge.exe+1F91B4, 64, 40, 4`  |                                        |
 | Collected Prisms   | `edge.exe+1F91B4, 64, 40, 8`  |                                        |       
 | Rank               | `edge.exe+1F91B4, 64, 40, C`  | 0 (D) to 5 (S+)                        |
-| Time spent in menu | `edge.exe+1F91B4, 64, 68`     |                                        |
 
 These offsets only apply to the Normal level select screen. Change the first offset to `6C` or `74` for the Bonus or Extended menu variables respectively.
 
@@ -134,12 +71,12 @@ All variables with the second offset between `28` and `12C` probably have someth
 
 ## [Speed and acceleration](https://github.com/robin-mu/EDGE/wiki/Speed-and-Acceleration)
 
-| Variable Name | Pointer and Offsets        | Comment                        |
-|---------------|----------------------------|--------------------------------|
-| Angle         | `edge.exe+1F9064, 34, 140` |                                |
-| Angle Speed   | `edge.exe+1F9064, 34, 144` |                                |
-| Speed         | `edge.exe+1F9064, 34, 148` |                                |
-| Starting Speed| `edge.exe+1F9064, 34, 14C` | Always 4505                    |
+| Variable Name  | Pointer and Offsets        | Comment     |
+|----------------|----------------------------|-------------|
+| Angle          | `edge.exe+1F9064, 34, 140` |             |
+| Angle Speed    | `edge.exe+1F9064, 34, 144` |             |
+| Speed          | `edge.exe+1F9064, 34, 148` |             |
+| Starting Speed | `edge.exe+1F9064, 34, 14C` | Always 4505 |
 
 ## Prisms
 
@@ -160,10 +97,10 @@ All variables with the second offset between `28` and `12C` probably have someth
 | Prisms at checkpoint                 | `edge.exe+1F9064, 130`     | Value of prisms when the last checkpoint was activated                                                                                                      |
 
 ## Other cube
-Changing the first offset from `34` to `38` yields the equivalent variables for other cubes (Holocube and darkcube).
+Changing the first offset from `34` to `38` yields the equivalent variables for other cubes (holocube and darkcube).
 
 # Inputs
-Keyboard inputs are managed in the memory region around `edge.exe+1F8BEB`. Here each **byte** corresponds to a button. If its value is set to anything but 0, the corresponding button will be registered as being pressed. The most important buttons are:
+Keyboard inputs are managed in the memory region around `edge.exe+1F8BEB`. Here, each **byte** corresponds to a button. If its value is set to anything but 0, the corresponding button will be registered as being pressed. The most important buttons are:
 
 | Button | Pointer           |
 |--------|-------------------|
