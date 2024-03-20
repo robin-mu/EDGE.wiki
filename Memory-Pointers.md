@@ -6,7 +6,7 @@ This page lists all currently known memory pointers to relevant game variables.
 # [Menu Screens and Game State](Menu-Screens-and-Game-State)
 | Variable Name                        | Pointer and Offsets                           | Comment                                                                                                                                                                          |
 |--------------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Menu screen                          | `edge.exe+1F9080, 50`                         | See [Menu screens table](#Menu-screens) for values                                                                                                                               |
+| Menu screen                          | `edge.exe+1F9080, 50`                         | See [Menu screens table](Menu-Screens-and-Game-State#menu-screens) for values                                                                                                                               |
 | Button selection                     | `edge.exe+1F91B4, 8*[value of screen]+44, 10` | Number of the button currently selected or pressed                                                                                                                               |
 | Pause options selection              | `edge.exe+1F91B4, D4, 50`                     |                                                                                                                                                                                  |
 | Pause main menu selection            | `edge.exe+1F91B4, D4, 54`                     |                                                                                                                                                                                  |
@@ -35,7 +35,7 @@ For many of the variables here, their behavior is known, but it is not always cl
 | Level clear   | `edge.exe+1F9064, B5`      | 1 Byte. Set to 1 when touching the exit point of a level, set to 0 when exiting the clear screen |
 
 
-## [Timing](https://github.com/robin-mu/EDGE/wiki/The-In-Game-Timer-and-Ranking)
+## [Timing](The-In-Game-Timer-and-Ranking)
 
 | Variable Name                        | Pointer and Offsets    | Comment                                                  |
 |--------------------------------------|------------------------|----------------------------------------------------------|
@@ -69,7 +69,7 @@ All variables with the second offset between `28` and `12C` probably have someth
 | Cube size        | `edge.exe+1F9064, 34, 138` | 1: Normal, 3: Minicube; When set to 1, the cube will slowly accelerate, otherwise it will be at max speed instantly                      |
 | Step size        | `edge.exe+1F9064, 34, 13C` | 30: Normal, 10: Minicube; The number of 30ths of a block that the cube will move with each step                                          |
 
-## [Speed and acceleration](https://github.com/robin-mu/EDGE/wiki/Speed-and-Acceleration)
+## [Speed and acceleration](Speed-and-Acceleration)
 
 | Variable Name  | Pointer and Offsets        | Comment     |
 |----------------|----------------------------|-------------|
