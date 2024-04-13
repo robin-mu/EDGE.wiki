@@ -75,7 +75,9 @@ The Mobile versions (normal and extended) feature 130 level files.
 - Between the Java and Mobile version, only four levels are different: N07 speedrun, N10 metro, N14 peripherique and E01 first step. All other levels are the same and will only be referred to as Mobile version.
 - Mobile/Java levels save the time thresholds used for ranking multiplied by 100 compared to the Steam version. For example, if the time needed for S+ rank is 9 seconds, 9 gets saved in the Steam version while 900 gets saved in the Mobile/Java version. Since the thresholds are saved as 16-bit unsigned integers which have a limit of 65536, any time higher than 655 seconds will be saved incorrectly in the Mobile/Java files.
 - Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version.  
-  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n23%20gap.png" width="700"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n23-gap.png" />
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-gap.png" />
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30-gap.png" />
 - In almost all normal levels and some extended levels, the respawn Z-coordinates and radii of many checkpoints are bigger in the Steam version. The Z-coordinate adjustments were probably necessary for a smoother gameplay as in the Mobile version, the camera just cuts to the cube after dying while it smoothly moves to the cube in the Steam version.
 
 ## N01 first contact
