@@ -1,11 +1,14 @@
-EDGE has been released for 7 Platforms: iOS, Java Mobile Phones, PlayStation Portable, Android, Steam, Wii U and Nintendo 3DS.
-The Java and PSP versions feature the same level files and will be referred to as Java version.
-Steam, Wii U and 3DS versions also feature the same levels and will be referred to as Steam version.
+EDGE has been released for 7 Platforms: iOS, Java Mobile Phones, PlayStation Portable, Android, Steam, Wii U and Nintendo 3DS.  
+The Java and PSP version feature the same level files and will be referred to as Java version.  
+The iOS and Mobile version feature the same level files and will be referred to as Mobile version.  
+Steam, Wii U and 3DS version also feature the same levels and will be referred to as Steam version.
 
 This page lists the differences between the Java, Mobile and Steam versions of EDGE.
 Levels not listed here are the same on all versions.
 
-This page uses the level naming from the [speedrun.com leaderbord](https://www.speedrun.com/edge/levels), which prefixes the level names with their level number in the Steam version, e.g. N01 1st contact, E01 first step etc.
+It uses the level naming convention from the [speedrun.com leaderbord](https://www.speedrun.com/edge/levels), which prefixes the level names with their level number in the Steam version, e.g. N01 1st contact, E01 first step etc.
+
+The contents of this page are summarized in [this spreadsheet](https://docs.google.com/spreadsheets/d/1RhS7fzXndsYxC3sYiWNMPsVhdV8m7CWqBt8ZRt3frYE/edit?usp=sharing).
 
 # Steam
 The EDGE Steam version features 124 level files.
@@ -70,9 +73,10 @@ The Mobile versions (normal and extended) feature 130 level files.
 
 # Level differences
 - Between the Java and Mobile version, only four levels are different: N07 speedrun, N10 metro, N14 peripherique and E01 first step. All other levels are the same and will only be referred to as Mobile version.
-- Mobile levels save the time thresholds used for ranking multiplied by 100 compared to the Steam version. For example, if the time needed for S+ rank is 9 seconds, 9 gets saved in the Steam version while 900 gets saved in the Mobile/Java version. Since the thresholds are saved as 16-bit unsigned integers which have a limit of 65536, any time higher than 655 seconds will be saved incorrectly in the Mobile levels.
-- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version.
-- In almost all normal levels and some extended levels, the respawn Z-coordinates and radii of many checkpoints are bigger in the Steam version. The Z-coordinate adjustments were probably necessary for a smoother gameplay, as in the Mobile version, the camera just cuts to the cube after dying while it smoothly moves to the cube in the Steam version.
+- Mobile/Java levels save the time thresholds used for ranking multiplied by 100 compared to the Steam version. For example, if the time needed for S+ rank is 9 seconds, 9 gets saved in the Steam version while 900 gets saved in the Mobile/Java version. Since the thresholds are saved as 16-bit unsigned integers which have a limit of 65536, any time higher than 655 seconds will be saved incorrectly in the Mobile/Java files.
+- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version.  
+  [[images/PlatformDifferences/n23gap.png]]
+- In almost all normal levels and some extended levels, the respawn Z-coordinates and radii of many checkpoints are bigger in the Steam version. The Z-coordinate adjustments were probably necessary for a smoother gameplay as in the Mobile version, the camera just cuts to the cube after dying while it smoothly moves to the cube in the Steam version.
 
 ## N01 first contact
 - Steam:
@@ -187,6 +191,8 @@ The Mobile versions (normal and extended) feature 130 level files.
 
 ## N31 star castle
 - Steam: Invisible button at the exit to trigger the "Perfect landing" achievement
+- Different time thresholds:
+  - S+: 66.5 seconds (Mobile) / 66 seconds (Steam)
 
 ## N32 sticker
 - Steam: 1 additional checkpoint
@@ -250,20 +256,14 @@ Considering the level names and the fact that the sfx names found in `mapping.xm
 However, the content of these levels is only determined by their ID (the number in the filename), not by their in-game name or number on the level select screen, so the ID will be used for comparison.
 
 ### level535(_3D).bin
-- Java: 
-  - A very small level with 1 prism and 1 checkpoint
-  - Size: 6x8x4
-  - Time thresholds: 18, 21, 25, 28, 32
-- Mobile: 
-  - Almost the same small level, but the level is built up using moving platforms. 
-  - The prism is at a different location and there are 4 checkpoints. 
-  - Size: 21x8x4
-  - Time thresholds: 15, 18, 22, 25, 29
-- Steam: 
-  - The same small level as in the Mobile version, but there is a button where the exit in the Mobile version would be, leading to a completely new location.
-  - 8 prisms and 10 checkpoints
-  - Size: 14x19x4
-  - Time thresholds: 55, 60, 70, 85, 100
+
+|                     | Java               | Mobile                                                                         | Steam                                                                                                                                                              |
+|---------------------|--------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Description**     | A very small level | Almost the same small level, but the level is built up using moving platforms. | The same small level as in the Mobile version, but there is a button where the exit in the Mobile version would be, leading to a completely new part of the level. |
+| **Prisms**          | 1                  | 1 (at a different location)                                                    | 8                                                                                                                                                                  |
+| **Checkpoints**     | 1                  | 4                                                                              | 10                                                                                                                                                                 |
+| **Size**            | 6x8x4              | 21x8x4                                                                         | 14x19x4                                                                                                                                                            |
+| **Time Thresholds** | 18, 21, 25, 28, 32 | 15, 18, 22, 25, 29                                                             | 55, 60, 70, 85, 100                                                                                                                                                |
 
 ### level537.bin
 - Steam:

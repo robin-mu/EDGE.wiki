@@ -10,6 +10,7 @@ In EDGE, there are only 22 possible values for milliseconds that the timer can s
 These correspond to n/22 for every n from 0 to 21 rounded down to 2 decimals. 
 The in-game timer cycles through these values, going to the next value every **tick**. 
 **Ticks** are used for most timing-related variables in EDGE, and one tick corresponds to 1/30 of a second. However, since one in-game second is only 22 ticks long, the in-game timer effectively runs about 36% faster than real time.
+As explained [here](https://twitter.com/Mobigame/status/1263226260618002432) by Mobigame, the reason for this timing mismatch is that the first version of the game, developed for J2ME mobile phones, ran at 22 FPS due to hardware limitations.
 
 In memory, the `timer` variable stores the number of ticks since the level started. Timing starts after the loading screen fades out and ends before the clear screen appears. Pausing the game or minimizing the window stops the timer. Dying or selecting “last checkpoint” does not reset the timer to when the checkpoint was first reached, even when no checkpoint has been activated yet and dying sends you to the beginning of the level.
 
@@ -21,7 +22,7 @@ When you stop gaining EDGE time, the `edging` variable is set to 0. `current_edg
 
 After finishing a level, `timer` is converted to minutes, seconds and milliseconds and displayed as “level time”, `total_edge_time` is displayed as “edge time”, and `timer - total_edge_time` is stored in `final_edge_time` and displayed underneath. This is the time used for determining your rank.
 
-As can be seen in [this video](https://www.youtube.com/watch?v=LFC-D2SqThE), the timer next to the cube correctly displays the current EDGE Time only up to 999 seconds. Furthermore, `current_edge_time` stops increasing after reaching 1362.27 seconds, or 29970 ticks.
+As can be seen in [this video](https://www.youtube.com/watch?v=LFC-D2SqThE), the timer next to the cube correctly displays the current EDGE Time only up to 999 seconds. However, `current_edge_time` stops increasing after reaching 1362.27 seconds, or 29970 ticks, which is equal to 999 real time seconds.
 
 # Ranking and Records
 After finishing a level, `final_edge_time` is compared with the `TimeThresholds` [times saved in the level file](https://github.com/robin-mu/EDGE/wiki/Ranking-Criteria) to determine your rank. Ranks S and S+ are only awarded if you also collected every prism in the level.
