@@ -1,7 +1,7 @@
 EDGE has been released for 7 Platforms: iOS, Java Mobile Phones, PlayStation Portable, Android, Steam, Wii U and Nintendo 3DS.  
 The Java and PSP version feature the same level files and will be referred to as Java version.  
 The iOS and Mobile version feature the same level files and will be referred to as Mobile version.  
-Steam, Wii U and 3DS version also feature the same levels and will be referred to as Steam version.
+The Steam, Wii U and 3DS version also feature the same levels and will be referred to as Steam version.
 
 This page lists the differences between the Java, Mobile and Steam versions of EDGE.
 Levels not listed here are the same on all versions.
@@ -83,18 +83,25 @@ The Mobile versions (normal and extended) feature 130 level files.
 ## N01 first contact
 - Steam:
   - 1 additional prism, 2 moved prisms
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n01s-p+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n01-p.png"/>
   - 1 moved checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n01-cp.png"/>
   - Camera triggers added
   - Added everything connected to the "Quick response" achievement: Invisible buttons at the exit, block at the north-east that will make the QR-code appear, additional checkpoint.
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n01s-cp+.png"/>
 
 ## N03 playground
 - Steam:
   - 1 additional prism, 1 moved prism
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n03-p.png"/>
   - 2 additional checkpoints
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n03s-cp+.png"/>
   - Slightly different camera triggers
 
 ## N04 pushing stars
 - Steam: Holocube trigger moved by 1 block
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n04-holo.png"/>
 - Different time thresholds: 
   - S+: 35.5 seconds (Mobile) / 35 seconds (Steam)
   - S: 37.79 seconds (Mobile) / 37 seconds (Steam)
@@ -103,11 +110,13 @@ The Mobile versions (normal and extended) feature 130 level files.
 - Steam:
   - 1 additional prism (and path to it), 2 moved prisms
   - 2 additional checkpoints
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n07s-cp+.png"/>
   - Lower spawn point
 - Bridge at the end: 
   - Java: bridge, two prisms
   - Mobile: no bridge, two prisms
   - Steam: bridge but not accessible, no prisms
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n07.png"/>
 
 ## N08 milky way
 - Different time thresholds: 
@@ -121,7 +130,9 @@ The Mobile versions (normal and extended) feature 130 level files.
 ## N10 metro
 - Steam:
   - 1 additional prism
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n10s-p+.png"/>
   - 1 moved checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n10-cp.png"/>
   - 1 additional falling platform
   - Invisible buttons behind the metro entry to trigger the "Turnstile jumper" achievement
   - Invisible buttons at both ends of the track to trigger the "Subway" achievement
@@ -130,6 +141,7 @@ The Mobile versions (normal and extended) feature 130 level files.
   - Java: The platform quickly moves back and forth at a constant rate
   - Mobile: The platform pauses a bit after moving back and forth twice
   - Steam: The platform slowly moves back and forth at a constant rate
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n10.gif"/>
 
 ## N12 vertex
 - Different time thresholds:
@@ -139,11 +151,14 @@ The Mobile versions (normal and extended) feature 130 level files.
 ## N14 peripherique
 - Steam:
   - 1 additional checkpoint, 1 moved checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n14s-cp+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n14-cp.png"/>
   - Invisible buttons on all moving "cars" to trigger the "Jumper" achievement
 - Prisms at the end:
   - Java: prism on the ground
   - Mobile: prism in front of the hole to the exit
   - Steam: prism at both spots
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n14.png"/>
 
 ## N18 edge time
 - Different time thresholds:
@@ -151,17 +166,21 @@ The Mobile versions (normal and extended) feature 130 level files.
 
 ## N19 chase
 - Mobile: One button invisible
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n19.png"/>
 
 ## N20 landing
 - Steam: Added platform that saves the player if he isn't able to land on the first moving block. After three tries, the obstacle is skipped
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n20s.png"/>
 - Different time thresholds:
   - S: 73.5 seconds (Mobile) / 73 seconds (Steam)
 
 ## N21 chess
 - Steam: The path at the end is 1 block thinner and 4 blocks longer
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n21.png"/>
 
 ## N22 switch keep
 - Steam: 1 moved checkpoint
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n22-cp.png"/>
 
 ## N24 higher
 - Steam:
