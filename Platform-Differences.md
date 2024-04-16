@@ -402,7 +402,7 @@ However, the content of these levels is only determined by their ID (the number 
     <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn2.png"/>
     <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn3.png"/>
     <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn4.png"/>
-  - 2 platforms start to move faster
+  - 2 platforms start to move faster  
     <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24.gif"/>
 - Different time thresholds:
   - D: 95.64 seconds (Mobile) / 751 seconds (Steam) (the Mobile time is not correct and caused by an unsigned short overflow since 75100-65536=9564)
