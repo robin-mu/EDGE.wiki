@@ -74,11 +74,11 @@ The Mobile versions (normal and extended) feature 130 level files.
 # Level differences
 - Between the Java and Mobile version, only four levels are different: N07 speedrun, N10 metro, N14 peripherique and E01 first step. All other levels are the same and will only be referred to as Mobile version.
 - Mobile/Java levels save the time thresholds used for ranking multiplied by 100 compared to the Steam version. For example, if the time needed for S+ rank is 9 seconds, 9 gets saved in the Steam version while 900 gets saved in the Mobile/Java version. Since the thresholds are saved as 16-bit unsigned integers which have a limit of 65536, any time higher than 655 seconds will be saved incorrectly in the Mobile/Java files.
-- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version.  
+- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version. (The right images show the respective Mobile level loaded in the Steam version)
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n23-gap.png" />
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-gap.png" />
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30-gap.png" />
-- In almost all normal levels and some extended levels, the respawn Z-coordinates and radii of many checkpoints are bigger in the Steam version. The Z-coordinate adjustments were probably necessary for a smoother gameplay as in the Mobile version, the camera just cuts to the cube after dying while it smoothly moves to the cube in the Steam version.
+- In almost all normal levels and some extended levels, the respawn Z-coordinates and radii of many checkpoints are bigger in the Steam version. The Z-coordinate adjustments were probably necessary for a smoother gameplay since in the Mobile version, the camera just cuts to the cube after dying while it smoothly moves to the cube in the Steam version.
 
 ## N01 first contact
 - Steam:
@@ -185,29 +185,44 @@ The Mobile versions (normal and extended) feature 130 level files.
 ## N24 higher
 - Steam:
   - 2 additional checkpoints, 1 moved checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24s-cp+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-cp.png"/>
   - Shortcut with button and moving block near the last bridge
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24s.png"/>
   - Hidden button, camera trigger and checkpoint at the exit to trigger the "Chicken" achievement
   - Invisible button and invisible resizer under the prism at the end of the wall section to trigger the "Tumbling travels" achievement when reached as a minicube
   - Holocube trigger moved by one block
-- Floating block in Mobile version
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-holo.png"/>
+- Mobile: Floating block that can't be seen in-game (The right image shows the Mobile level loaded in the Steam vesion)
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-gap.png"/>
 
 ## N25 squadron
 - Steam: 1 additional checkpoint, 1 moved checkpoint (to prevent softlocking)
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n25s-cp+.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n25-cp.png"/>
 - Mobile: Hole in a roof near the exit
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n25m.png"/>
 
 ## N26 metronome
 - Steam: 2 moved checkpoints
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n26-cp1.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n26-cp2.png"/>
 
 ## N27 orion
-- Steam: 4 blocks moved because they only looked correctly placed from the camera perspective of the Mobile version
+- Steam: 4 blocks moved because they only looked correctly placed from the camera perspective of the Mobile version. (The right image shows the Mobile level loaded in the Steam version)
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n27.png"/>
 
 ## N30 beat
 - Steam:
   - 1 additional checkpoint, 1 moved checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30s-cp+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30-cp.png"/>
   - The start is at a lower X-coordinate
   - One moving platform that pushes the cube off the edge is slower
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30s-mp.png"/>
   - Less moving platforms at the end, the platforms also move slower
   - Bigger exit platform in Steam version
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30.png"/>
 - 1 block saved as static block in the Steam version and as moving platform in the Mobile version
 
 ## N31 star castle
@@ -217,47 +232,71 @@ The Mobile versions (normal and extended) feature 130 level files.
 
 ## N32 sticker
 - Steam: 1 additional checkpoint
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n32s-cp+.png"/>
 
 ## N38 speedrun 2
 - Steam:
-  - 1 moved prism, above the exit, button and moving platform added to get there
+  - 1 prism moved above the exit, button and moving platform added to get there
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n38.png"/>
   - 1 additional checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n38s-cp+.png"/>
 
 ## N39 edge master
 - Steam: Slightly edited one obstacle (moving platform speed and walls)
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n39.gif"/>
 
 ## N40 cube invaders
 - Steam: 
   - 1 additional checkpoint, 2 moved checkpoints
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n40s-cp+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n40-cp1.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n40-cp2.png"/>
   - Additional moving platforms and invisible buttons to trigger the achievements "Invader" and "An enemy of my enemy"
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n40s-a.png"/>
 - Different time thresholds:
   - D: 184.64 seconds (Mobile) / 840 seconds (Steam) (the Mobile time is not correct and caused by an unsigned short overflow since 84000-65536=18464)
 
 ## N41 starfield
 - Steam: 
   - 2 moved prisms
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n41-p1.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n41-p2.png"/>
   - 1 additional checkpoint, 1 moved checkpoint
-- Blocks on height 5 represented by static blocks in the Steam version and by moving platforms in the Mobile version (blocks move shortly in the Mobile version)
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n41s-cp+.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n41-cp.png"/>
+- Blocks on height 5 represented by static blocks in the Steam version and by moving platforms in the Mobile version (In the right image you can see that the blocks don't have a checkered pattern to them because they are moving platforms). When starting the level, the blocks move shortly in the Mobile version
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n41.png"/>
 
 ## N42 bonus
 - Steam: 3 additional checkpoints, 1 moved checkpoint
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n42s-cp+.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n42-cp.png"/>
 
 ## N45 earthquake
 - Steam:
   - 1 additional prism at the end
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n45s-p+.png"/>
   - 1 additional checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n45s-cp+.png"/>
   - The moving platform with buttons on it moves one block less
-  - The moving platforms at the end move slower
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n45.png"/>
+  - The moving platforms at the end move slower and with a more predictable rhythm
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n45.gif"/>
 
 ## N46 vertigo
 - Steam: 1 additional checkpoint, 2 moved checkpoints
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n46s-cp+.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n46-cp1.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n46-cp2.png"/>
 - Blocks on height 5 and above represented by static blocks in the Steam version and by moving platforms in the Mobile version
 
 ## N47 push me
 - Steam: 2 additional checkpoints
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n47s-cp+.png"/>
 
 ## N48 perfect cell
 - Steam: button changed to button with moving platform underneath
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n48.png"/>
 
 ## E01 first step and E04 moving walls
 These levels are a bit difficult to differentiate: 
@@ -285,13 +324,16 @@ However, the content of these levels is only determined by their ID (the number 
 | **Checkpoints**     | 1                  | 4                                                                              | 10                                                                                                                                                                 |
 | **Size**            | 6x8x4              | 21x8x4                                                                         | 14x19x4                                                                                                                                                            |
 | **Time Thresholds** | 18, 21, 25, 28, 32 | 15, 18, 22, 25, 29                                                             | 55, 60, 70, 85, 100                                                                                                                                                |
+<img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e04.png"/>
 
 ### level537.bin
 - Steam:
   - Added falling platforms and holes in the ground
-  - Added one button with moving platform
-  - Faster moving platforms
   - Three blocks added to a moving platform
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e01.png"/>
+  - Added one button with moving platform
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e01s-mp.png"/>
+  - Faster moving platforms
 
 ## E02 climbing
 - Steam: Same level, but with many moving platforms and invisible buttons activating moving platforms at the end
@@ -299,19 +341,30 @@ However, the content of these levels is only determined by their ID (the number 
 ## E03 click
 - Steam: 
   - 1 additional prism, 1 moved prism
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e03-3.png"/>
   - 1 additional checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e03s-cp+.png"/>
   - The overall map is the same, but the puzzles have been extended by more buttons and moving platforms
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e03-1.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e03-2.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e03-3.png"/>
   - 1 added shortcut at the first puzzle
   - 1 added invisible button to trigger the "Minimalist" achievement
 
 ## E05 black robot
 - Steam: 1 additional checkpoint and 1 additional falling platform
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e05s-cp+.png"/>
 
 ## E07 roots
 - Steam:
-  - 2 additional prisms, 1 moved prism
+  - 2 additional prisms, 1 moved prism (the middle prism in the Steam image is two blocks further north in the Mobile version, so it can't be seen)
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e07-2.png"/>
   - 1 additional checkpoint
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e07s-cp+.png"/>
   - Added growing roots (as moving platforms) and invisible buttons activating them
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e07-1.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e07-3.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e07-4.png"/>
 - Different time thresholds:
   - S+: 73 seconds (Mobile) / 77 seconds (Steam)
   - S: 113 seconds (Mobile) / 118 seconds (Steam)
@@ -319,34 +372,47 @@ However, the content of these levels is only determined by their ID (the number 
 ## E08 flick
 - Steam:
   - Added 2 automatic bumpers and 2 bumpers which are activated by buttons in front of them
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e08s-bmp.png"/>
   - Exchanged many floor blocks with falling platforms
 
 ## E16 dark edge time
 - Steam: 
-  - 1 moved darkcube trigger to prevent softlocking
+  - 1 moved darkcube trigger to prevent softlocking (if you die, you respawn on the platform with no way to reach the darkcube trigger in the Mobile version, making progress impossible)
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e16.png"/>
   - One tower in the back of the level one block higher
 
 ## E18 paper wall
 - Steam: 
   - 2 additional checkpoints
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e18s-cp+.png"/>
   - The moving platform waits a bit longer at the end
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e18s.png"/>
 
 ## E20 electric way
 - Steam: some parts of the ground removed, probably for less frustration (getting kicked off the path by a bumper results in instantly returning to last checkpoint)
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e20.png"/>
 
 ## E24 don't click
 - Steam:
   - 2 additional checkpoints
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24s-cp+.png"/>
   - Moving platform with invisible button at the exit that activates the "Stubborn" achievement
   - 4 invisible buttons at different locations
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn1.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn2.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn3.png"/>
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24-btn4.png"/>
   - 2 platforms start to move faster
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e24.gif"/>
 - Different time thresholds:
   - D: 95.64 seconds (Mobile) / 751 seconds (Steam) (the Mobile time is not correct and caused by an unsigned short overflow since 75100-65536=9564)
 
 ## E25 white spring
 - Steam:
   - 2 additional prisms
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e25s-p.png"/>
   - 1 moved button
+    <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e25-btn.png"/>
   - The moving wall at the end moves a bit faster
   - In the blind part at the end, the minimap is obfuscated using the minimap section of the level file in contrast to moving platforms being used in Mobile version
 
@@ -372,6 +438,8 @@ However, the content of these levels is only determined by their ID (the number 
 
 ## E40 rodeo
 - Steam: 9 additional checkpoints and 2 moved checkpoints
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e40s-cp+.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/e40-cp.png"/>
 - Blocks on height 5 represented by static blocks in the Steam version and by moving platforms in the Mobile version
 
 # Other levels
