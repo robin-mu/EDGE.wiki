@@ -138,9 +138,9 @@ The Mobile versions (normal and extended) feature 130 level files.
   - Invisible buttons at both ends of the track to trigger the "Subway" achievement
 - Blocks on height 5 and 6 represented by static blocks in the Steam version and by moving platforms in the Mobile version
 - Last moving platform:
-  - Java: The platform quickly moves back and forth at a constant rate
-  - Mobile: The platform pauses a bit after moving back and forth twice
-  - Steam: The platform slowly moves back and forth at a constant rate
+  - Java: The upper platform quickly moves back and forth at a constant rate
+  - Mobile: The upper platform pauses a bit after moving back and forth twice
+  - Steam: The upper platform slowly moves back and forth at a constant rate, the lower platform moves a bit faster  
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n10.gif"/>
 
 ## N12 vertex
