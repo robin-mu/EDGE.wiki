@@ -1,38 +1,45 @@
 # Movement speed
 
-Movement **speed** is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (**fullspeed**). The speed increase per tick (or **acceleration**) depends on the number of steps taken since the last prism was collected. The variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. 
-When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased.
-Acceleration is calculated with the formula `floor(1023 - min(steps_since_last_prism, 22) * 45.36)`. It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.
+The **speed** at which the cubes move is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (`0x2000`), which is called **fullspeed**.  
+The speed increase per tick (or **acceleration**) depends on the number of steps taken since the last prism was collected. To keep track of this, the variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased.  
+The highest acceleration is 1023, when `steps_since_last_prism` is 0, the lowest is 25, when `steps_since_last_prism` is 22 or higher. Between these values, acceleration declines linearly, resulting in the formula
 
-| Steps since last prism | Acceleration | Ticks until fullspeed | Seconds (real time) (called acceleration time) |
-|------------------------|--------------|-----------------------|------------------------------------------------|
-| 0                      | 1023         | 4                     | 0.13                                           |
-| 1                      | 977          | 4                     | 0.13                                           |
-| 2                      | 932          | 4                     | 0.13                                           |
-| 3                      | 886          | 5                     | 0.17                                           |
-| 4                      | 841          | 5                     | 0.17                                           |
-| 5                      | 796          | 5                     | 0.17                                           |
-| 6                      | 750          | 5                     | 0.17                                           |
-| 7                      | 705          | 6                     | 0.2                                            |
-| 8                      | 660          | 6                     | 0.2                                            |
-| 9                      | 614          | 7                     | 0.23                                           |
-| 10                     | 569          | 7                     | 0.23                                           |
-| 11                     | 524          | 8                     | 0.27                                           |
-| 12                     | 478          | 8                     | 0.27                                           |
-| 13                     | 433          | 9                     | 0.3                                            |
-| 14                     | 387          | 10                    | 0.33                                           |
-| 15                     | 342          | 12                    | 0.4                                            |
-| 16                     | 297          | 14                    | 0.47                                           |
-| 17                     | 251          | 17                    | 0.57                                           |
-| 18                     | 206          | 24                    | 0.8                                            |
-| 19                     | 161          | 63                    | 2.1                                            |
-| 20                     | 115          | 103                   | 3.43                                           |
-| 21                     | 70           | 130                   | 4.33                                           |
-| 22 and higher          | 25           | 148                   | 4.93                                           |
+$$ \text{acceleration}=\lfloor 1023 - \min \\\{\text{steps\\\_since\\\_last\\\_prism}, 22\\\} \cdot 45.36 \rfloor $$
 
-[[/images/SpeedAndAcceleration/fullspeed.png|]]
+It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.  
+To calculate the ticks it takes to reach fullspeed with a given acceleration, which is called **acceleration time**, you can simply calculate $ \frac{8192-4505}{\text{acceleration}} $ if `steps_since_last_prism` is 14 or less.  
+However, with a higher value of `steps_since_last_prism`, i.e. lower acceleration, the cube completes one or more steps before reaching fullspeed<span id="a1"><sup>[1](#1)</sup></span> which lowers the acceleration and thus increases the acceleration time, so calculating the acceleration time here is not as straightforward. The following table lists the acceleration time for all values of `steps_since_last_prism`:
 
-Notice the significant increase of acceleration time around 20 steps after the last prism has been collected. This leads to the noticeable slow-down of the cube after moving some time without collecting a prism.
+| Steps since last prism | Acceleration | Steps until fullspeed | Acceleration time (ticks) | Acceleration time (real time seconds) |
+|------------------------|--------------|-----------------------|---------------------------|---------------------------------------|
+| 0                      | 1023         | 0                     | 4                         | 0.13                                  |
+| 1                      | 977          | 0                     | 4                         | 0.13                                  |
+| 2                      | 932          | 0                     | 4                         | 0.13                                  |
+| 3                      | 886          | 0                     | 5                         | 0.17                                  |
+| 4                      | 841          | 0                     | 5                         | 0.17                                  |
+| 5                      | 796          | 0                     | 5                         | 0.17                                  |
+| 6                      | 750          | 0                     | 5                         | 0.17                                  |
+| 7                      | 705          | 0                     | 6                         | 0.2                                   |
+| 8                      | 660          | 0                     | 6                         | 0.2                                   |
+| 9                      | 614          | 0                     | 7                         | 0.23                                  |
+| 10                     | 569          | 0                     | 7                         | 0.23                                  |
+| 11                     | 524          | 1                     | 8                         | 0.27                                  |
+| 12                     | 478          | 1                     | 8                         | 0.27                                  |
+| 13                     | 433          | 1                     | 9                         | 0.3                                   |
+| 14                     | 387          | 1                     | 10                        | 0.33                                  |
+| 15                     | 342          | 1                     | 12                        | 0.4                                   |
+| 16                     | 297          | 2                     | 14                        | 0.47                                  |
+| 17                     | 251          | 2                     | 17                        | 0.57                                  |
+| 18                     | 206          | 3                     | 24                        | 0.8                                   |
+| 19                     | 161          | 9                     | 63                        | 2.1                                   |
+| 20                     | 115          | 16                    | 103                       | 3.43                                  |
+| 21                     | 70           | 19                    | 130                       | 4.33                                  |
+| 22 and higher          | 25           | 21                    | 148                       | 4.93                                  |
+
+![](https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/SpeedAndAcceleration/fullspeed.png)
+
+Notice the significant increase of acceleration time around 20 steps after the last prism has been collected. This leads to the noticeable slow-down of the cube after moving some time without collecting a prism.  
+For values 21 and 22, the slope of the graph decreases because acceleration doesn't change after `steps_since_last_prism` reaches 22 which means that the steps until fullspeed don't negatively affect acceleration that much. (Actually, the simple formula mentioned above applies again for values 22 and higher since acceleration doesn't change at all for these values) 
 
 # Cube angle
 
@@ -52,7 +59,7 @@ The following instructions are then performed on every tick:
     1. dividing `angle_speed` by 10.
     2. setting `angle` to 0.
 
-Note: Instruction 1 shows that `speed` does not directly correspond to the number of steps per seconds.
+Note: Instruction 1 shows that `speed` does not directly correspond to the number of steps per second.
 
 ## Additional failsafe checks
 
@@ -182,7 +189,7 @@ With this script, we can calculate the number of ticks it takes to move any numb
 | 21                     | 9, 8, 7, 7, 7, 7, 7, 7, 7, 6, 6, ...       |
 | 22+                    | 9, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, ... |
 
-It's interesting that despite the noticeable slowdown of the cube after 20 steps since last prism, the time difference per step is just 3 ticks (1/10 of a second) at most.
+It's interesting that despite the noticeable slowdown of the cube after 20 steps since last prism, the time difference per step is just 3 ticks (0.1 seconds) at most.
 
 Here is a table showing how many ticks it takes to make up to 15 steps depending on the steps since last prism:
 
@@ -327,6 +334,9 @@ Because of the slightly higher acceleration of other cubes, their ticks per step
 | ...   |                |
 
 Because of the missing speed limit, other cubes accelerate indefinitely. However, because of all the failsafes, the fastest they get is 2 ticks per block. Also, at a speed of 66463 (after 650 steps) the cube stops moving because failsafe 2 prevents `speed` from being added to `angle_speed`.
+
+# Notes
+<span id="1"><sup>1</sup></span> As you can see in the table, the cube actually completes at least one step before reaching fullspeed when `steps_since_last_prism` is 11 or higher, but for values 11-14 the lower acceleration is not significant enough to change the acceleration time. [^](#a1)
 
 # Memory Pointers and Offsets
 
