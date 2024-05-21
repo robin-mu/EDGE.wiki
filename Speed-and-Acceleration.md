@@ -1,13 +1,15 @@
 # Movement speed
 
-The **speed** at which the cubes move is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (`0x2000`), which is called **fullspeed**.  
-The speed increase per tick (or **acceleration**) depends on the number of steps taken since the last prism was collected. To keep track of this, the variable `steps_since_last_prism` is set to 22 at the beginning of every level and is increased by one for every step taken. When collecting a prism, this variable is set to 0. Additionally, another variable called `prism_boost_timer` counts 100 ticks during which `steps_since_last_prism` is not increased.  
-The highest acceleration is 1023, when `steps_since_last_prism` is 0, the lowest is 25, when `steps_since_last_prism` is 22 or higher. Between these values, acceleration declines linearly, resulting in the formula
+The **speed** at which the cubes move is stored in the `speed` variable. When moving as a normal cube, it starts at 4505 (`0x1199` in hex) and increases to a maximum of 8192 (`0x2000`), which is called **fullspeed**.
+
+The speed increase per tick (or **acceleration**) depends on the number of steps taken since the last prism was collected which is tracked using the variable `steps_since_last_prism`. The highest acceleration is 1023 at 0 steps, the lowest is 25 at 22 or more steps. Between these values, acceleration declines linearly, resulting in the formula
 
 $$ \text{acceleration}=\lfloor 1023 - \min \\\{\text{steps\\\_since\\\_last\\\_prism}, 22\\\} \cdot 45.36 \rfloor $$
 
-It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.  
-To calculate the ticks it takes to reach fullspeed with a given acceleration, which is called **acceleration time**, you can simply calculate $\frac{8192-4505}{\text{acceleration}}$ if `steps_since_last_prism` is 14 or less.  
+It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.
+
+To calculate the ticks it takes to reach fullspeed with a given acceleration, which is called **acceleration time**, you can simply calculate $\frac{8192-4505}{\text{acceleration}}$ if `steps_since_last_prism` is 14 or less.
+
 However, with a higher value of `steps_since_last_prism`, i.e. lower acceleration, the cube completes one or more steps before reaching fullspeed<span id="a1"><sup>[1](#1)</sup></span> which lowers the acceleration and thus increases the acceleration time, so calculating the acceleration time here is not as straightforward. The following table lists the acceleration time for all values of `steps_since_last_prism`:
 
 | Steps since last prism | Acceleration | Steps until fullspeed | Acceleration time (ticks) | Acceleration time (real time seconds) |
@@ -38,8 +40,9 @@ However, with a higher value of `steps_since_last_prism`, i.e. lower acceleratio
 
 ![](https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/SpeedAndAcceleration/fullspeed.png)
 
-Notice the significant increase of acceleration time around 20 steps after the last prism has been collected. This leads to the noticeable slow-down of the cube after moving some time without collecting a prism.  
-For values 21 and 22, the slope of the graph decreases because acceleration doesn't change after `steps_since_last_prism` reaches 22 which means that the steps until fullspeed don't negatively affect acceleration that much. (Actually, the simple formula mentioned above applies again for values 22 and higher since acceleration doesn't change at all for these values) 
+Notice the significant increase of acceleration time around 20 steps after the last prism has been collected. This leads to the noticeable slow-down of the cube after moving some time without collecting a prism.
+
+For values 21 and 22, the slope of the graph decreases because acceleration doesn't change after `steps_since_last_prism` reaches 22 which means that the steps until fullspeed don't negatively affect acceleration that much. (Actually, the simple formula mentioned above applies again for values 22 and higher since acceleration doesn't change at all for these values)
 
 # Cube angle
 
@@ -51,24 +54,28 @@ The following instructions are then performed on every tick:
 1. Apply gravity by
     - subtracting `GRAVITY` from `angle_speed` if `angle` is smaller than 57344* (`0xE000`) (~45°). This is the case when the cube inclines (i.e. has to work against gravity).
     - adding `GRAVITY` to `angle_speed` if `angle` is greater than or equal to 57344* (`0xE000`) (~45°). This is the case when the cube declines (i.e. has gravity supporting its motion).
-    
-    This instruction leads to a slow incline and a fast decline of the cube.
+
+   This instruction leads to a slow incline and a fast decline of the cube.
 2. Increase `angle_speed` by the current value of `speed`.
 3. Increase `angle` by `angle_speed`.
 4. If `angle` is greater than 126976 (~90°): The cube has moved one step. Reset its variables for its next step by
     1. dividing `angle_speed` by 10.
     2. setting `angle` to 0.
 
-Note: Instruction 1 shows that `speed` does not directly correspond to the number of steps per second.
+Note: These instructions show that `speed` does not directly correspond to the number of steps per second.
 
 ## Additional failsafe checks
 
 The game performs some additional checks to modify the values of `angle_speed` and `angle`, probably as failsafe mechanisms. However, their conditions are rarely fulfilled during normal gameplay:
 
 1. If `angle_speed` is 0 at the beginning of a tick, `angle` is set to 4096.
-2. `angle_speed` is only increased by `speed` if the resulting value of `angle_speed` is less than 61440 (`0xF000`). 
-3. If `angle` is negative, both `angle_speed` and `angle` are set to 0. 
+2. `angle_speed` is only increased by `speed` if the resulting value of `angle_speed` is less than 61440 (`0xF000`).
+3. If `angle` is negative, both `angle_speed` and `angle` are set to 0.
 4. If `angle_speed` is greater than 61440 (`0xF000`) at the end of a step, `angle` is not set to 0 but to `(floor(angle / 4096) - 31) * 4096`.
+
+# Prisms
+
+When entering a level, `steps_since_last_prism` is set to 22, i.e. the slowest acceleration, and increased by 1 for every step taken. When collecting a prism, `steps_since_last_prism` is set to 0 and another variable called `prism_boost_timer` is set to 100. This variable is decreased by 1 every tick, and `steps_since_last_prism` is not increased if `prism_boost_timer` is greater than 0.
 
 # Climbing
 
@@ -95,8 +102,8 @@ Since the minicube has to complete three steps per block, moving as a normal cub
 Other cubes (holocube and darkcube) use almost the same movement logic as the normal cube. The only differences are:
 
 - Other cubes always have an acceleration of 26 because they can't collect prisms.
-- Other cubes have no speed limit, so their speed can freely increase past 8192.
-- The minicube version of other cubes doesn't have a fixed speed of 16384.
+- Other cubes have no speed limit, so their speed can increase freely past 8192.
+- The minicube version of other cubes doesn't have a fixed speed of 16384 which means it also starts at 4505 speed and has no speed limit.
 
 # Simulation
 
@@ -113,50 +120,85 @@ ANGLE_SPEED_LIMIT = 61440 # 0xF000, found in game's code
 ANGLE_THRESHOLD_GRAVITY = 57344 # 0xE000
 ANGLE_THRESHOLD_RESET = 126976 # 0x1F000, guessed through experimenting
 
-columns = 'Tick Steps Accel Speed ASpeed  Angle'
+columns = 'Tick Boost Steps Accel Speed ASpeed  Angle'
 
-def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, minicube=False, othercube=False):
-    speed = START_SPEED
+def simulate(ticks, steps_since_last_prism, prism_boost_timer=0, prism_collected=False, const_speed=None, climbing=False, minicube=False, othercube=False, output_level=0):
+    """
+    output_level:
+        0: No output
+        1: Output after each step
+        2: Output after each tick
+        3: Output after each variable change
+    """
+    def log(required_level, text=''):
+        if output_level >= required_level:
+            if not text:
+                print(f'{i+1:4d} {prism_boost_timer:5d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
+            else:
+                print(text)
+
+    speed = START_SPEED if const_speed is None else const_speed
     angle_speed = 0
     angle = START_ANGLE
     climbed = False
-    
-    print(columns)
-    for i in range(ticks):
-        # acceleration
-        acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
 
-        # speed
+    steps = 0
+    last_step = 0
+
+    log(2, text=columns)
+    for i in range(ticks):
         if const_speed is not None:
             speed = const_speed
+
+        # prisms
+        if prism_collected:
+            steps_since_last_prism = 0
+            prism_boost_timer = 100
+            prism_collected = False
+            log(3)
+
+        prism_boost_timer -= 1
+        log(3)
+
+        # acceleration
+        acceleration = int(1023 - min(22, steps_since_last_prism) * 45.36) if not climbing else 0
+        log(3)
+
+        # speed
+        if othercube:
+            speed += OTHERCUBE_ACCELERATION
         elif minicube:
             speed = MINICUBE_SPEED
-        elif othercube:
-            speed += OTHERCUBE_ACCELERATION
         else:
-            speed = min(speed + acceleration, SPEED_LIMIT)
-        
+            speed = min(SPEED_LIMIT, speed + acceleration)
+        log(3)
+
         # failsafe 1
         if angle_speed == 0:
             angle = START_ANGLE
-        
+            log(3)
+
         # gravity and angle speed
         if angle >= ANGLE_THRESHOLD_GRAVITY and not climbing:
             angle_speed += GRAVITY
         else:
             angle_speed -= GRAVITY
-        
+        log(3)
+            
         if angle_speed + speed < ANGLE_SPEED_LIMIT:  # failsafe 2
             angle_speed += speed
+            log(3)
 
         # angle
         angle += angle_speed
-        
+        log(3)
+
         # failsafe 3
         if angle < 0:
             angle_speed = 0
             angle = 0
-        
+            log(3)
+
         # reset
         if angle > ANGLE_THRESHOLD_RESET:
             if not climbing:
@@ -164,16 +206,26 @@ def simulate(ticks, steps_since_last_prism, const_speed=None, climbing=False, mi
                     angle = (angle // 4096 - 31) * 4096
                 else:
                     angle = 0
-                
+                log(3)
+
                 angle_speed //= 10 if not climbed else 6
                 climbed = False
             else:
                 angle = START_ANGLE
                 climbing = False
                 climbed = True
+            log(3)
+                
+            if prism_boost_timer <= 0:
+                steps_since_last_prism += 1
+                log(3)
             
-            steps_since_last_prism += 1
-        print(f'{i:4d} {steps_since_last_prism:5d} {acceleration:5d} {speed:5d} {angle_speed:6d} {angle:6d}')
+            steps += 1
+            log(1, text=f'Step {steps:3d}: {i - last_step:3d} ticks')
+            log(2, text=columns)
+            last_step = i
+        
+        log(2)
 ```
 
 ## Ticks per Step
@@ -333,7 +385,7 @@ Because of the slightly higher acceleration of other cubes, their ticks per step
 | 28-53 | 5              |
 | ...   |                |
 
-Because of the missing speed limit, other cubes accelerate indefinitely. However, because of all the failsafes, the fastest they get is 2 ticks per block. Also, at a speed of 66463 (after 650 steps) the cube stops moving because failsafe 2 prevents `speed` from being added to `angle_speed`.
+Because of the missing speed limit, other cubes accelerate indefinitely. However, because of all the failsafes, the fastest they get is 2 ticks per block. Also, at a speed of 66463 (after 650 steps) the cube stops moving because failsafe 2 prevents `speed` from being added to `angle_speed`. This causes `angle_speed` and eventually `angle` to become negative (since `GRAVITY` is still subtracted from `angle_speed`), only for failsafe 3 to trigger and set both variables to 0, which then repeats forever. (Or until `speed` overflows after 63 days and the cube starts moving again like normal)
 
 # Notes
 <span id="1"><sup>1</sup></span> As you can see in the table, the cube actually completes at least one step before reaching fullspeed when `steps_since_last_prism` is 11 or higher, but for values 11-14 the lower acceleration is not significant enough to change the acceleration time. [^](#a1)
