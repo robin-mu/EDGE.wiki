@@ -1,6 +1,6 @@
 EDGE has been released for 7 Platforms: iOS, Java Mobile Phones, PlayStation Portable, Android, Steam, Wii U and Nintendo 3DS.  
-The Java and PSP version feature the same level files and will be referred to as Java version.  
-The iOS and Mobile version feature the same level files and will be referred to as Mobile version.  
+The Java and PSP version feature the same level files and will be referred to as Java version. The levels can be downloaded [here](https://github.com/robin-mu/EDGE/tree/main/Mods).  
+The iOS and Mobile version feature the same level files and will be referred to as Mobile version. The levels can be downloaded [here](https://github.com/robin-mu/EDGE/tree/main/Mods).  
 The Steam, Wii U and 3DS version also feature the same levels and will be referred to as Steam version.
 
 This page lists the differences between the Java, Mobile and Steam versions of EDGE.
