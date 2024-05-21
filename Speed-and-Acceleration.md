@@ -7,7 +7,7 @@ The highest acceleration is 1023, when `steps_since_last_prism` is 0, the lowest
 $$ \text{acceleration}=\lfloor 1023 - \min \\\{\text{steps\\\_since\\\_last\\\_prism}, 22\\\} \cdot 45.36 \rfloor $$
 
 It is currently unknown where the used constants come from, but one assumption could be that the developers wanted to construct a function on which the points (0, 1023) and (22, 25) lie.  
-To calculate the ticks it takes to reach fullspeed with a given acceleration, which is called **acceleration time**, you can simply calculate $ \frac{8192-4505}{\text{acceleration}} $ if `steps_since_last_prism` is 14 or less.  
+To calculate the ticks it takes to reach fullspeed with a given acceleration, which is called **acceleration time**, you can simply calculate $\frac{8192-4505}{\text{acceleration}}$ if `steps_since_last_prism` is 14 or less.  
 However, with a higher value of `steps_since_last_prism`, i.e. lower acceleration, the cube completes one or more steps before reaching fullspeed<span id="a1"><sup>[1](#1)</sup></span> which lowers the acceleration and thus increases the acceleration time, so calculating the acceleration time here is not as straightforward. The following table lists the acceleration time for all values of `steps_since_last_prism`:
 
 | Steps since last prism | Acceleration | Steps until fullspeed | Acceleration time (ticks) | Acceleration time (real time seconds) |
