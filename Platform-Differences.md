@@ -13,21 +13,21 @@ The contents of this page are summarized in [this spreadsheet](https://docs.goog
 # Steam
 The EDGE Steam version features 124 level files.
 
-## Playable (109 levels)
+#### Playable (109 levels)
 - Normal: 48 levels (N01-N48)
 - Bonus: 17 levels (B01-B17)
 - Extended 44 levels (E01-E44)
 
-## Only in game files (15 levels)
+#### Only in game files (15 levels)
 - 4 hidden levels: 
   - scientist_803 (H02 scientist)
   - switchboard_807 (H03 switchboard)
   - islands_809 (H01 islands)
   - tide_814 (H04 tide)
 - 3 winter levels (covered in snow, only playable in December): 
-  - level309_winter (1st contact)
-  - level541_winter (darkcube)
-  - hangout_815_winter
+  - level309_winter (N01 1st contact)
+  - level541_winter (E06 darkcube)
+  - hangout_815_winter (B01 hangout)
 - 8 ending levels (automatic levels that play during the credits): 
   - ending_bonus
   - ending_bonus_allcomplete
@@ -42,23 +42,23 @@ Additionally, the Wii U and 3DS versions have level554 (path of piracy) only in 
 # Java
 The Java versions (normal and extended) feature 91 level files.
 
-## Playable (90 levels)
+#### Playable (90 levels)
 - Normal: 46 levels; N47 push me and N48 perfect cell are missing
 - Extended: 44 levels
 
-## Only in game files (1 level)
+#### Only in game files (1 level)
 - level554 (path of piracy)
 
 # Mobile
 The Mobile versions (normal and extended) feature 130 level files.
 
-## Playable (128 levels)
+#### Playable (128 levels)
 - Normal: 48 levels
 - Bonus: 17 levels
 - Extended: 48 levels; 44 levels from the other versions plus M01 minicube, M02 furious bot, M03 vertical way, and M04 cargo
 - Extended Bonus: 15 levels (X01-X15)
 
-## Only in game files (2 levels)
+#### Only in game files (2 levels)
 - level535 (first step)
 - level554 (path of piracy)
 
@@ -74,7 +74,7 @@ The Mobile versions (normal and extended) feature 130 level files.
 # Level differences
 - Between the Java and Mobile version, only four levels are different: N07 speedrun, N10 metro, N14 peripherique and E01 first step. All other levels are the same and will only be referred to as Mobile version.
 - Mobile/Java levels save the time thresholds used for ranking multiplied by 100 compared to the Steam version. For example, if the time needed for S+ rank is 9 seconds, 9 gets saved in the Steam version while 900 gets saved in the Mobile/Java version. Since the thresholds are saved as 16-bit unsigned integers which have a limit of 65536, any time higher than 655 seconds will be saved incorrectly in the Mobile/Java files.
-- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen on the Mobile version had to be filled in the Steam version. (The right images show the respective Mobile level loaded in the Steam version)
+- Some levels had to be adjusted because of the different camera in the Mobile and Steam versions. For example, gaps in walls that could not be seen in the Mobile version had to be filled in the Steam version. (The right images show the respective Mobile level loaded in the Steam version)
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n23-gap.png" />
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n24-gap.png" />
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n30-gap.png" />
@@ -169,7 +169,7 @@ The Mobile versions (normal and extended) feature 130 level files.
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n19.png"/>
 
 ## N20 landing
-- Steam: Added platform that saves the player if he isn't able to land on the first moving block. After three tries, the obstacle is skipped
+- Steam: Added platform that saves the player if they aren't able to land on the first moving block. After three tries, the obstacle is skipped.
   <img src="https://raw.githubusercontent.com/wiki/robin-mu/EDGE/images/PlatformDifferences/n20s.png"/>
 - Different time thresholds:
   - S: 73.5 seconds (Mobile) / 73 seconds (Steam)
