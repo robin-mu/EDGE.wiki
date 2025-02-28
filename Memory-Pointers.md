@@ -79,6 +79,7 @@ For many of the variables here, their behavior is known, but it is not always cl
 | Starting Speed | `edge.exe+1F9064, 34, 14C` | Always 4505 |
 
 
+## Achievements
 | Variable Name | Pointer and Offsets        | Comment                                                                                                                  |
 |---------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------|                                                                                        
 | Always edged  | `edge.exe+1F9064, 34, 15C` | 1 if you have edged at all possible times, 0 if not. Used for checking whether you completed the "edgaholic" achievement |
@@ -92,6 +93,33 @@ For many of the variables here, their behavior is known, but it is not always cl
 | Steps since last prism | `edge.exe+1F9064, 34, 160` | The higher this value, the lower the cube's acceleration                                |
 | Total steps            | `edge.exe+1F9064, 34, 164` |                                                                                         |
 | Prism boost timer      | `edge.exe+1F9064, 34, 168` | Steps since last prism does not increase for 100 ticks after a prism has been collected |
+
+## Collision
+Here, each variable is 1 Byte. Terms like "in front of" or "behind" are relative to the cube's current movement direction.
+
+| Variable Name          | Pointer and Offsets        | Comment                                                                                                                                                        |
+|------------------------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|                                                                                        
+| High wall check        | `edge.exe+1F9064, 34, 174` | 1 if there is a 2 block or higher wall in front of the cube, i. e. there is a block diagonally above and in front of the cube                                  |
+| High wall check behind | `edge.exe+1F9064, 34, 175` | 1 if there is a 2 block or higher wall behind the cube, i. e. there is a block diagonally above and behind the cube                                            |
+| Air check              | `edge.exe+1F9064, 34, 176` | 1 if there is no block directly in front of the cube                                                                                                           |
+| Wall check             | `edge.exe+1F9064, 34, 177` | 1 if there is a 1 block or higher wall in front of the cube, i. e. there is a block directly in front of the cube or diagonally above and in front of the cube |
+| Moving platform check  | `edge.exe+1F9064, 34, 178` | 1 if the Wall check passes and one of the two blocks belongs to a moving platform                                                                              |
+| Climb check            | `edge.exe+1F9064, 34, 17A` | 1 if the cube can climb here, i. e. there is no block directly behind it                                                                                       |
+| Floor check            | `edge.exe+1F9064, 34, 17B` | 1 if there is a block directly under the cube                                                                                                                  |
+
+## Miscellaneous
+| Variable Name                 | Pointer and Offsets        | Comment                                                                                                                                                                                                                                                                    |
+|-------------------------------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|                                                                                        
+| Movement axis input           | `edge.exe+1F9064, 34, 184` | The axis corresponding to the player's input, regardless of whether the input results in any movement. 1 means Y axis, 2 means X axis.                                                                                                                                     |
+| Movement direction input      | `edge.exe+1F9064, 34, 188` | The direction corresponding to the player's input, regardless of whether the input results in any movement. 1 means positive direction on the X axis and negative direction on the Y axis, -1 means negative direction on the X axis and positive direction on the Y axis. |
+| Movement axis result          | `edge.exe+1F9064, 34, 18C` | Same as Movement axis input, but the value only updates when the input results in actual movement                                                                                                                                                                          |
+| Movement direction result     | `edge.exe+1F9064, 34, 190` | Same as Movement direction input, but the value only updates when the input results in actual movement                                                                                                                                                                     |
+| GRAVITY                       | `edge.exe+1F9064, 34, 194` | A constant used for calculating the cube angle during movement                                                                                                                                                                                                             |
+| Last fall starting height     | `edge.exe+1F9064, 34, 198` | The Z subcoordinate the cube had when it last fell. Probably used for checking for the "Long Fall" achievement                                                                                                                                                             |
+| Cube finished animation timer | `edge.exe+1F9064, 34, 1A0` | -1 while in a level. When the finished animation plays this variable decreases from 82 to 0.                                                                                                                                                                               |
+| Balance time                  | `edge.exe+1F9064, 34, 1A8` | The number of ticks the cube has balanced on its edge while on the ground. Used to check for the "Balance" achievement                                                                                                                                                     |
+| Climb time                    | `edge.exe+1F9064, 34, 1B4` | Similar to Current EDGE Time, but timing starts as soon as the cube starts climbing                                                                                                                                                                                        |
+| Falling from level Spawn      | `edge.exe+1F9064, 34, 1C1` | 1 Byte. 1 if the cube has just spawned in a level and is currently falling.                                                                                                                                                                                                |
 
 ## Other cube
 Changing the first offset from `34` to `38` yields the equivalent variables for other cubes (holocube and darkcube).
