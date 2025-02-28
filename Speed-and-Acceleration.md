@@ -69,11 +69,12 @@ The game performs some additional checks to modify the values of `angle_speed` a
 1. If `angle_speed` is 0 at the beginning of a tick, `angle` is set to 4096.
 2. `angle_speed` is only increased by `speed` if the resulting value of `angle_speed` is less than 61440 (`0xF000`).
 3. If `angle` is negative, both `angle_speed` and `angle` are set to 0.
-4. If `angle_speed` is greater than 61440 (`0xF000`) at the end of a step, `angle` is not set to 0 but to `(floor(angle / 4096) - 31) * 4096`.
+4. If `angle_speed` is greater than 61440 (`0xF000`) at the end of a step, `angle` is not set to 0 but to $$\left(\left\lfloor \frac{\text{angle}}{4096}\right\rfloor - 31\right) \cdot 4096$$.
 
 # Prisms
 
-When entering a level, `steps_since_last_prism` is set to 22, i.e. the slowest acceleration, and increased by 1 for every step taken. When collecting a prism, `steps_since_last_prism` is set to 0 and another variable called `prism_boost_timer` is set to 100. This variable is decreased by 1 every tick, and `steps_since_last_prism` is not increased if `prism_boost_timer` is greater than 0.
+When entering a level, `steps_since_last_prism` is set to 22, i.e. the slowest acceleration, and increased by 1 for every step taken. When collecting a prism, `steps_since_last_prism` is set to 0 and another variable called `prism_boost_timer` is set to 100. This variable is decreased by 1 every tick, and `steps_since_last_prism` is not increased if `prism_boost_timer` is greater than 0.  
+This means that after collecting a prism, there is a **prism boost** that lasts for 100 ticks and lets the cube move without increasing `steps_since_last_prism`.
 
 # Climbing
 

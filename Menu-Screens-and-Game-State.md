@@ -38,7 +38,7 @@ Notes:
   - Green: space or enter
   - Yellow: a
   - Blue: d
-- There is no way to reach screen 7, a screen telling the player to join the EDGE Steam community. It looks like this:
+- Screen 7 only appears if you are not a member of the EDGE Steam community. It looks like this:
     
     [[images/MenuScreensAndGameState/screen7.png]]
 - Screen 16 (loading screen) always directly leads to screen 17 (in level), with no way for the player to control this transition
