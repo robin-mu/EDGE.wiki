@@ -4,12 +4,12 @@ This page lists all currently known memory pointers to relevant game variables.
 - All offsets are notated as hexadecimal numbers.
 
 # [Menu Screens and Game State](Menu-Screens-and-Game-State)
-| Variable Name                        | Pointer and Offsets                           | Comment                                                                                                                                                                          |
-|--------------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Menu screen                          | `edge.exe+1F9080, 50`                         | See [Menu screens table](Menu-Screens-and-Game-State#menu-screens) for values                                                                                                                               |
-| Button selection                     | `edge.exe+1F91B4, 8*[value of screen]+44, 10` | Number of the button currently selected or pressed                                                                                                                               |
-| Pause options selection              | `edge.exe+1F91B4, D4, 50`                     |                                                                                                                                                                                  |
-| Pause main menu selection            | `edge.exe+1F91B4, D4, 54`                     |                                                                                                                                                                                  |
+| Variable Name             | Pointer and Offsets                           | Comment                                                                       |
+|---------------------------|-----------------------------------------------|-------------------------------------------------------------------------------|
+| Menu screen               | `edge.exe+1F9080, 50`                         | See [Menu screens table](Menu-Screens-and-Game-State#menu-screens) for values |
+| Button selection          | `edge.exe+1F91B4, 8*[value of screen]+44, 10` | Number of the button currently selected or pressed                            |
+| Pause options selection   | `edge.exe+1F91B4, D4, 50`                     |                                                                               |
+| Pause main menu selection | `edge.exe+1F91B4, D4, 54`                     |                                                                               |
 
 ## Level select
 
@@ -30,7 +30,6 @@ For many of the variables here, their behavior is known, but it is not always cl
 | Variable Name | Pointer and Offsets        | Comment                                                                                          |
 |---------------|----------------------------|--------------------------------------------------------------------------------------------------|
 | Level ID      | `edge.exe+1F9040, 78`      |                                                                                                  |
-| Total steps   | `edge.exe+1F9064, 34, 164` |                                                                                                  |
 | Deaths        | `edge.exe+1F9064, 104`     |                                                                                                  |
 | Level clear   | `edge.exe+1F9064, B5`      | 1 Byte. Set to 1 when touching the exit point of a level, set to 0 when exiting the clear screen |
 
@@ -48,18 +47,19 @@ For many of the variables here, their behavior is known, but it is not always cl
 
 ## Positioning
 
-| Variable Name         | Pointer and Offsets          | Comment                                                                                                                |
-|-----------------------|------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| Cube action           | `edge.exe+1F9064, 34, 4`     | 0: Standing, 1: Moving, 2: Climbing, 3: Falling, 6: Shrinking, 7: Growing                                              |
-| Cube moving direction | `edge.exe+1F9064, 34, C`     | Moving: 1: NE, 2: SW, 3: NW, 4: SE; Climbing: 5: NE, 6: SW, 7: NW, 8: SE                                               |
-| X Coordinate          | `edge.exe+1F9064, 34, 28/34` | Coordinates measured in blocks                                                                                         |
-| Y Coordinate          | `edge.exe+1F9064, 34, 2C/38` |                                                                                                                        |
-| Z Coordinate          | `edge.exe+1F9064, 34, 30/3C` |                                                                                                                        |
-| X Subblock Coordinate | `edge.exe+1F9064, 34, 4C/70` | Coordinates measured in subblocks (1/30 of a block). Used for precise positioning, for example when moving as minicube |
-| Y Subblock Coordinate | `edge.exe+1F9064, 34, 50/74` |                                                                                                                        |
-| Z Subblock Coordinate | `edge.exe+1F9064, 34, 54/78` |                                                                                                                        |
-
-All variables with the second offset between `28` and `12C` probably have something to do with the position of the cube, but it is not yet clear what exact function each variable has. 
+| Variable Name         | Pointer and Offsets                                              | Comment                                                                                                                                                                                                        |
+|-----------------------|------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Cube action           | `edge.exe+1F9064, 34, 4`                                         | 0: Standing, 1: Moving, 2: Climbing, 3: Falling, 6: Shrinking, 7: Growing                                                                                                                                      |
+| Last action           | `edge.exe+1F9064, 34, 8`                                         | Same as cube action (with a small delay), but doesn't reset to 0 when the action is done                                                                                                                       |   
+| Cube moving direction | `edge.exe+1F9064, 34, C`                                         | 0: Standing; Moving: 1: NE, 2: SW, 3: NW, 4: SE; Climbing: 5: NE, 6: SW, 7: NW, 8: SE                                                                                                                          |
+| Last moving direction | `edge.exe+1F9064, 34, 10`                                        | Same as Cube moving direction (with a small delay), but doesn't reset to 0 when movement is done                                                                                                               |
+| Step progress         | `edge.exe+1F9064, 34, 14`                                        | 2 Bytes. Number between 0 and 30 to indicate the progress (angle) of the current step                                                                                                                          |
+| Coordinate            | `edge.exe+1F9064, 34, 28/2C/30`, `edge.exe+1F9064, 34, 34/38/3C` | X, Y, and Z coordinate of the cube measured in blocks                                                                                                                                                          |
+| Subcoordinate         | `edge.exe+1F9064, 34, 4C/50/54`                                  | X, Y, and Z coordinate of the cube measured in subblocks (1/30 of a block). Used for precise positioning, for example when moving as minicube. Changing these values actually changes the position of the cube |
+| Subcoordinate delta   | `edge.exe+1F9064, 34, 58/5C/60`                                  | Values that will be added to the X, Y, and Z subcoordinate when a step is completed. When falling, the Z delta is added to the Z coordinate each tick                                                          |
+|                       | `edge.exe+1F9064, 34, 64`                                        | Not fully known. This variable holds the Z coordinate but only updates when a step is completed on a different height, or when starting a level or going to a checkpoint                                       |
+| Cube vertices         | `edge.exe+1F9064, 34, 70-CC`                                     | The subcoordinates of each of the cube's 8 vertices, in the order 000, 100, 110, 010, 001, 101, 111, 011                                                                                                       |
+|                       | `edge.exe+1F9064, 34, D0-12C`                                    | Not fully known. Also store the subcoordinates of the cube's vertices, but only update when the cube is being pushed by a moving platform                                                                      | 
 
 ## Cube size
 
@@ -78,14 +78,23 @@ All variables with the second offset between `28` and `12C` probably have someth
 | Speed          | `edge.exe+1F9064, 34, 148` |             |
 | Starting Speed | `edge.exe+1F9064, 34, 14C` | Always 4505 |
 
+
+| Variable Name | Pointer and Offsets        | Comment                                                                                                                  |
+|---------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------|                                                                                        
+| Always edged  | `edge.exe+1F9064, 34, 15C` | 1 if you have edged at all possible times, 0 if not. Used for checking whether you completed the "edgaholic" achievement |
+
 ## Prisms
 
-| Variable Name                        | Pointer and Offsets        | Comment                                                                                 |
-|--------------------------------------|----------------------------|-----------------------------------------------------------------------------------------|                                                                                        
-| Prisms                               | `edge.exe+1F9064, 11C`     | Prisms currently collected                                                              |
-| Total Prisms                         | `edge.exe+1F9040, 30`      | Total prisms in current level                                                           |
-| Steps since last prism               | `edge.exe+1F9064, 34, 160` | The higher this value, the lower the cube's acceleration                                |
-| Prism boost timer                    | `edge.exe+1F9064, 34, 168` | Steps since last prism does not increase for 100 ticks after a prism has been collected |
+| Variable Name          | Pointer and Offsets        | Comment                                                                                 |
+|------------------------|----------------------------|-----------------------------------------------------------------------------------------|                                                                                        
+| Prisms                 | `edge.exe+1F9064, 11C`     | Prisms currently collected                                                              |
+| Total Prisms           | `edge.exe+1F9040, 30`      | Total prisms in current level                                                           |
+| Steps since last prism | `edge.exe+1F9064, 34, 160` | The higher this value, the lower the cube's acceleration                                |
+| Total steps            | `edge.exe+1F9064, 34, 164` |                                                                                         |
+| Prism boost timer      | `edge.exe+1F9064, 34, 168` | Steps since last prism does not increase for 100 ticks after a prism has been collected |
+
+## Other cube
+Changing the first offset from `34` to `38` yields the equivalent variables for other cubes (holocube and darkcube).
 
 ## Checkpoints
 | Variable Name                        | Pointer and Offsets        | Comment                                                                                                                                                     |
@@ -95,9 +104,6 @@ All variables with the second offset between `28` and `12C` probably have someth
 | Total steps at checkpoint            | `edge.exe+1F9064, 128`     | Value of total steps when the last checkpoint was activated                                                                                                 |
 | Cube size at checkpoint              | `edge.exe+1F9064, 12C`     | Value of cube size when the last checkpoint was activated. This value will be used to calculate cube render size and step size when returning to checkpoint |
 | Prisms at checkpoint                 | `edge.exe+1F9064, 130`     | Value of prisms when the last checkpoint was activated                                                                                                      |
-
-## Other cube
-Changing the first offset from `34` to `38` yields the equivalent variables for other cubes (holocube and darkcube).
 
 # Inputs
 Keyboard inputs are managed in the memory region around `edge.exe+1F8BEB`. Here, each **byte** corresponds to a button. If its value is set to anything but 0, the corresponding button will be registered as being pressed. The most important buttons are:
