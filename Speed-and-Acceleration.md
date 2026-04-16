@@ -183,7 +183,7 @@ def simulate(ticks, steps_since_last_prism, prism_boost_timer=0, prism_collected
         else:
             angle_speed -= GRAVITY
         log(3)
-            
+        
         if angle_speed + speed < ANGLE_SPEED_LIMIT:  # failsafe 2
             angle_speed += speed
             log(3)
@@ -214,16 +214,16 @@ def simulate(ticks, steps_since_last_prism, prism_boost_timer=0, prism_collected
                 climbing = False
                 climbed = True
             log(3)
-                
+
             if prism_boost_timer <= 0:
                 steps_since_last_prism += 1
                 log(3)
-            
+
             steps += 1
             log(1, text=f'Step {steps:3d}: {i - last_step:3d} ticks')
             log(2, text=columns)
             last_step = i
-        
+
         log(2)
 ```
 
